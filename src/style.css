@@ -63,7 +63,7 @@ body.light .portfolio-preview {
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
 }
 
-/* Loaders */
+/*------------------- Loaders-------------------- */
 .loader {
     width: 80px;
     height: 50px;
@@ -122,7 +122,7 @@ body.light .portfolio-preview {
     transition: opacity 0.5s ease;
 }
 
-/* Header & Navigation */
+/* -------------------Header & Navigation----------------- */
 .preview-header {
     display: flex;
     justify-content: space-between;
@@ -218,56 +218,8 @@ body.light .nav-item.active {
     padding: 8px 16px;
 }
 
-/* Hamburger Menu and Logo Display */
-@media (max-width: 768px) {
-    #hamburger-toggle.hamburger-btn {
-        display: block;
-    }
-    .logo {
-        display: none;
-    }
-    .preview-nav {
-        display: none;
-        flex-direction: column;
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100vh;
-        background: var(--dark-bg);
-        justify-content: center;
-        align-items: center;
-        z-index: 1000;
-        opacity: 0;
-        transform: translateY(-100%);
-        transition: opacity 0.3s ease, transform 0.3s ease;
-    }
-    .preview-nav.active {
-        display: flex;
-        opacity: 1;
-        transform: translateY(0);
-    }
-    .nav-item {
-        font-size: 1.5rem;
-        padding: 15px;
-        border-bottom: none;
-    }
-    .nav-item:hover, .nav-item.active {
-        border-bottom: none;
-        color: var(--accent-color);
-    }
-}
 
-@media (min-width: 769px) {
-    #hamburger-toggle.hamburger-btn {
-        display: none !important;
-    }
-    .logo {
-        display: block;
-    }
-}
-
-/* Hero Section */
+/* ---------------------Hero Section--------------------------------------*/
 .hero-preview {
     padding: 80px 20px;
     border-radius: 12px;
@@ -366,7 +318,13 @@ body.light .hero-preview {
 
 .btn {
     padding: 12px 24px;
-    background: var(--accent-color);
+    /* background: var(--accent-color); */
+
+    background: #1854ad;
+    background: -webkit-linear-gradient(181deg, rgba(24, 84, 173, 1) 0%, rgba(59, 130, 246, 1) 51%, rgba(59, 130, 246, 1) 100%);
+    background: -moz-linear-gradient(181deg, rgba(24, 84, 173, 1) 0%, rgba(59, 130, 246, 1) 51%, rgba(59, 130, 246, 1) 100%);
+    background: linear-gradient(181deg, rgba(24, 84, 173, 1) 0%, rgba(59, 130, 246, 1) 51%, rgba(59, 130, 246, 1) 100%);
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#1854AD", endColorstr="#3B82F6", GradientType=0);
     color: white;
     border: none;
     border-radius: 8px;
@@ -391,7 +349,12 @@ body.light .hero-preview {
 }
 
 .cv-btn {
-    background: #10b981;
+/* background: #10b981; */
+   background: #438f6f;
+    background: -webkit-linear-gradient(181deg, rgba(67, 143, 111, 1) 0%, rgba(16, 185, 129, 1) 51%, rgba(16, 185, 129, 1) 100%);
+    background: -moz-linear-gradient(181deg, rgba(67, 143, 111, 1) 0%, rgba(16, 185, 129, 1) 51%, rgba(16, 185, 129, 1) 100%);
+    background: linear-gradient(181deg, rgba(67, 143, 111, 1) 0%, rgba(16, 185, 129, 1) 51%, rgba(16, 185, 129, 1) 100%);
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#438F6F", endColorstr="#10B981", GradientType=0);
 }
 
 .cv-btn:hover {
@@ -399,7 +362,12 @@ body.light .hero-preview {
 }
 
 .btn-work-btn {
-    background: var(--accent-color);
+    /* background: var(--accent-color); */
+    background: #1854ad;
+    background: -webkit-linear-gradient(181deg, rgba(24, 84, 173, 1) 0%, rgba(59, 130, 246, 1) 51%, rgba(59, 130, 246, 1) 100%);
+    background: -moz-linear-gradient(181deg, rgba(24, 84, 173, 1) 0%, rgba(59, 130, 246, 1) 51%, rgba(59, 130, 246, 1) 100%);
+    background: linear-gradient(181deg, rgba(24, 84, 173, 1) 0%, rgba(59, 130, 246, 1) 51%, rgba(59, 130, 246, 1) 100%);
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#1854AD", endColorstr="#3B82F6", GradientType=0);
 }
 
 .btn-work-btn:hover {
@@ -437,7 +405,7 @@ body.light .preview-section {
     transform: translateX(50px);
 }
 
-/* About & Skills Sections */
+/* ---------------About & Skills Sections--------------------- */
 
 #skills-title{
     padding-bottom: 50px;
@@ -494,7 +462,7 @@ body.light .preview-section {
 .skill-github { background: var(--github-color); }
 .skill-figma { background: var(--figma-color); }
 
-/* Projects Section */
+/* -------------Projects Section------------------- */
 
 #projects-title{
     padding-bottom: 50px;
@@ -730,6 +698,58 @@ body.light .progress-ring__arrow {
 
 body.light .site-footer {
     color: var(--text-color-dark);
+}
+
+
+/* ---------------------ANIMASTIONS-------------------------- */
+
+/* Hamburger Menu and Logo Display */
+@media (max-width: 768px) {
+    #hamburger-toggle.hamburger-btn {
+        display: block;
+    }
+    .logo {
+        display: none;
+    }
+    .preview-nav {
+        display: none;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: var(--dark-bg);
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+        opacity: 0;
+        transform: translateY(-100%);
+        transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .preview-nav.active {
+        display: flex;
+        opacity: 1;
+        transform: translateY(0);
+    }
+    .nav-item {
+        font-size: 1.5rem;
+        padding: 15px;
+        border-bottom: none;
+    }
+    .nav-item:hover, .nav-item.active {
+        border-bottom: none;
+        color: var(--accent-color);
+    }
+}
+
+@media (min-width: 769px) {
+    #hamburger-toggle.hamburger-btn {
+        display: none !important;
+    }
+    .logo {
+        display: block;
+    }
 }
 
 @keyframes fadeIn {
