@@ -1,262 +1,617 @@
-const themeToggleBtn = document.getElementById('theme-toggle');
-const langToggleBtn = document.getElementById('lang-toggle');
-const hamburgerToggle = document.getElementById('hamburger-toggle');
+/* =========================================================
+   Nikola Dacković — Portfolio
+   ========================================================= */
+
+const root = document.documentElement;
 const body = document.body;
-const scrollTopBtn = document.getElementById('scroll-top-btn');
-const form = document.querySelector('.contact-form');
-const navItems = document.querySelectorAll('.nav-item');
-const themeIcon = themeToggleBtn.querySelector('i');
+const $ = (sel, ctx = document) => ctx.querySelector(sel);
+const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
 
-// Set default dark mode
-body.classList.add('dark');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-// Toggle Dark/Light Mode
-themeToggleBtn.addEventListener('click', () => {
-    body.classList.toggle('dark');
-    body.classList.toggle('light');
-    if (body.classList.contains('dark')) {
-        themeIcon.classList.remove('fa-sun');
-        themeIcon.classList.add('fa-moon');
-    } else {
-        themeIcon.classList.remove('fa-moon');
-        themeIcon.classList.add('fa-sun');
-    }
-    updateLanguage(); // Ensure language updates after theme change
-});
+let lang = root.getAttribute('lang') === 'en' ? 'en' : 'sr';
+const t = (path) => path.split('.').reduce((o, k) => (o ? o[k] : undefined), I18N[lang]);
+const pick = (obj) => (obj && typeof obj === 'object' ? obj[lang] : obj);
 
-// Toggle Hamburger Menu (only if hamburger exists)
-if (hamburgerToggle) {
-    hamburgerToggle.addEventListener('click', () => {
-        document.querySelector('.preview-nav').classList.toggle('active');
-        hamburgerToggle.classList.toggle('active');
-    });
+/* ---------- Render ---------- */
+
+function renderStack() {
+    $('#stack-grid').innerHTML = STACK.map((group, i) => `
+        <article class="stack-card spotlight reveal" data-delay="${i % 3}">
+            <div class="stack-card__head">
+                <h3 class="stack-card__title">${pick(group.title)}</h3>
+                <span class="stack-card__icon"><i class="${group.icon}" aria-hidden="true"></i></span>
+            </div>
+            <ul class="chips">
+                ${group.items.map(([icon, name]) => `<li class="chip">${icon ? `<i class="${icon}" aria-hidden="true"></i>` : ''}${name}</li>`).join('')}
+            </ul>
+        </article>`).join('');
 }
 
-// Close menu when clicking a nav item
-navItems.forEach(item => {
-    item.addEventListener('click', () => {
-        document.querySelector('.preview-nav').classList.remove('active');
-        if (hamburgerToggle) {
-            hamburgerToggle.classList.remove('active');
-        }
-    });
-});
-
-// Toggle Language
-let lang = 'sr';
-
-const translations = {
-    sr: {
-        heroTitle: 'Pozdrav, ja sam <span>Nikola Dacković</span>',
-        heroDesc: 'Strastveni frontend developer s fokusom na moderni i responzivni web development',
-        aboutTitle: 'O meni',
-        aboutDesc: 'Ja sam Nikola Dacković, motivisani frontend developer iz Srbije, koji želi da započne svoju profesionalnu karijeru u frontend razvoju. Posvetio sam se učenju modernih web tehnologija i izradi interaktivnih korisničkih interfejsa. U slobodno vreme nastavim da istražujem i vežbam React, JavaScript i responzivni dizajn, jačajući svoje veštine i pomerajući svoje granice. Tražim svoju prvu priliku u frontend razvoju, gde mogu da doprinesem, učim od iskusnijih profesionalaca i nastavim da napredujem. Strastven, uporan i radoznao, težim da u svakoj prilici dam svoj maksimum i kreiram web rešenja koja imaju pozitivan uticaj.',
-        skillsTitle: 'Veštine',
-        projectsTitle: 'Projekti',
-        proj1Title: 'Igra kockica',
-        proj1Desc: 'Jednostavna JavaScript igrica za dvoje igrača koja se zasniva na bacanju kockica i skupljanju poena.',
-        proj2Title: 'Omnifood sajt',
-        proj2Desc: 'Responzivni sajt napravljen u HTML-u i CSS-u, fokusiran na moderni dizajn i prilagođavanje svim uređajima.',
-        proj3Title: 'Pogodi moj broj',
-        proj3Desc: 'JavaScript igrica u kojoj igrač pokušava da pogodi nasumično generisan broj uz povratne informacije u realnom vremenu.',
-        proj4Title: 'E-commerce prodavnica',
-        proj4Desc: 'React aplikacija koja simulira online prodavnicu igračaka sa funkcionalnostima korpe i modernim korisničkim interfejsom.',
-        proj5Title: 'Portfolio generator',
-        proj5Desc: 'Ova aplikacija omogućava generisanje portfolia na osnovu unetih podataka, uz podršku za različite teme i prilagođavanja.',
-        contactTitle: 'Kontakt',
-        nameLabel: 'Ime',
-        emailLabel: 'Email',
-        messageLabel: 'Poruka',
-        sendBtn: 'Pošalji poruku',
-        seeWorkBtn: 'Vidi moj rad',
-        downloadCvBtn: 'Preuzmi moj CV',
-        footerText: '© 2025 Nikola Dacković. Sva prava zadržana.',
-        alertSuccess: 'Poruka poslata! (Demo)',
-        alertError: 'Molimo popunite sva polja.',
-        nav: {
-            home: 'Početna',
-            about: 'O meni',
-            projects: 'Projekti',
-            contact: 'Kontakt'
-        },
-        inProgress: 'U izradi'
-    },
-    en: {
-        heroTitle: 'Hello, I am <span>Nikola Dacković</span>',
-        heroDesc: 'Passionate frontend developer focused on modern and responsive web development',
-        aboutTitle: 'About Me',
-        aboutDesc: 'I am Nikola Dacković, a motivated frontend developer from Serbia, eager to start my professional journey in frontend development. I have dedicated myself to learning modern web technologies and building interactive interfaces. In my free time, I continue to explore and practice React, JavaScript, and responsive design, strengthening my skills and pushing my limits. I am looking for my first opportunity in frontend development where I can contribute, learn from experienced professionals, and continue to grow. Passionate, persistent, and curious, I strive to give my best in every challenge and to create web solutions that make a positive impact.',
-        skillsTitle: 'Skills',
-        projectsTitle: 'Projects',
-        proj1Title: 'Dice game',
-        proj1Desc: 'A simple two-player JavaScript game based on rolling dice and collecting points.',
-        proj2Title: 'Omnifood site',
-        proj2Desc: 'A responsive website built with HTML and CSS, focused on modern design and cross-device compatibility.',
-        proj3Title: 'Guess My Number',
-        proj3Desc: 'A JavaScript game where the player tries to guess a randomly generated number with real-time feedback.',
-        proj4Title: 'E-commerce Toy Store',
-        proj4Desc: 'A React application simulating an online toy shop with cart functionality and a modern user interface.',
-        proj5Title: 'Portfolio Generator',
-        proj5Desc: 'This application allows for generating portfolios based on user input, with support for different themes and customizations.',
-        contactTitle: 'Contact',
-        nameLabel: 'Name',
-        emailLabel: 'Email',
-        messageLabel: 'Message',
-        sendBtn: 'Send Message',
-        seeWorkBtn: 'See my work',
-        downloadCvBtn: 'Download my CV',
-        footerText: '© 2025 Nikola Dacković. All rights reserved.',
-        alertSuccess: 'Message sent! (Demo)',
-        alertError: 'Please fill in all fields.',
-        nav: {
-            home: 'Home',
-            about: 'About Me',
-            projects: 'Projects',
-            contact: 'Contact'
-        },
-        inProgress: 'In progress'
+function coverMarkup(type, p) {
+    if (type === 'pos') {
+        const tables = [
+            ['Sto 1', '2.450', 'on'], ['Sto 2', '—', ''], ['Sto 3', '8.120', 'on'], ['Sto 4', '—', ''],
+            ['Sto 5', '1.300', 'warn'], ['Šank', '640', 'on'], ['Sto 7', '—', ''], ['Bašta', '5.900', 'on']
+        ];
+        return `
+        <div class="cover"><div class="cover__grid"></div>
+            <div class="cover__ui">
+                <div class="cover__side">
+                    <div class="cover__brand"><b>S</b>Servio</div>
+                    <span class="cover__nav"></span><span class="cover__nav"></span><span class="cover__nav"></span><span class="cover__nav"></span><span class="cover__nav"></span>
+                </div>
+                <div class="cover__main">
+                    <div class="cover__kpis">
+                        <div class="cover__kpi"><small>Promet</small><strong>184.320</strong></div>
+                        <div class="cover__kpi"><small>Računi</small><strong>142</strong></div>
+                        <div class="cover__kpi"><small>KDS</small><strong>6 · live</strong></div>
+                    </div>
+                    <div class="cover__panel">
+                        ${tables.map(([n, v, s]) => `<div class="cover__tile ${s ? 'is-' + s : ''}"><b>${n}</b><span>${v}</span></div>`).join('')}
+                    </div>
+                </div>
+            </div>
+        </div>`;
     }
-};
-
-// Language toggle
-langToggleBtn.addEventListener('click', () => {
-    lang = lang === 'sr' ? 'en' : 'sr';
-    document.documentElement.setAttribute('lang', lang);
-    updateLanguage();
-    langToggleBtn.textContent = lang === 'sr' ? 'EN / SR' : 'SR / EN';
-});
-
-function updateLanguage() {
-    const t = translations[lang];
-
-    // Hero + About + Skills + Projects
-    document.getElementById('hero-title').innerHTML = t.heroTitle;
-    document.getElementById('hero-desc').textContent = t.heroDesc;
-    document.getElementById('about-title').textContent = t.aboutTitle;
-    document.getElementById('about-desc').textContent = t.aboutDesc;
-    document.getElementById('skills-title').textContent = t.skillsTitle;
-    document.getElementById('projects-title').textContent = t.projectsTitle;
-
-    // Projekti
-    for (let i = 1; i <= 5; i++) {
-        document.getElementById(`proj${i}-title`).textContent = t[`proj${i}Title`];
-        document.getElementById(`proj${i}-desc`).textContent = t[`proj${i}Desc`];
+    if (type === 'phone') {
+        return `
+        <div class="cover cover--phone"><div class="cover__grid"></div>
+            <div class="cover__phones">
+                <div class="phone"><div class="phone__screen">
+                    <b>Metis Fit</b><span>Ulaz u klub</span>
+                    <div class="phone__qr"></div>
+                    <span class="phone__bar is-c"></span><span class="phone__bar"></span>
+                </div></div>
+                <div class="phone"><div class="phone__screen">
+                    <b>Napredak</b><span>Ova nedelja</span>
+                    <div class="phone__ring"></div>
+                    <span class="phone__bar"></span><span class="phone__bar is-c"></span><span class="phone__bar"></span>
+                </div></div>
+            </div>
+        </div>`;
     }
-
-    // Badge "U izradi" / "In progress"
-    document.querySelectorAll('.in-progress-badge').forEach(badge => {
-        badge.textContent = t.inProgress;
-    });
-
-    // Dugmad
-    document.querySelectorAll('.btn-work-btn').forEach(btn => {
-        btn.textContent = t.seeWorkBtn;
-    });
-    document.querySelectorAll('.cv-btn').forEach(btn => {
-        btn.textContent = t.downloadCvBtn;
-    });
-
-    // Kontakt
-    document.getElementById('contact-title').textContent = t.contactTitle;
-    document.getElementById('send-btn').textContent = t.sendBtn;
-    document.querySelector('label[for="name"]').textContent = t.nameLabel;
-    document.querySelector('label[for="email"]').textContent = t.emailLabel;
-    document.querySelector('label[for="message"]').textContent = t.messageLabel;
-    document.getElementById('name').placeholder = t.nameLabel;
-    document.getElementById('email').placeholder = lang === 'sr' ? 'vas@email.com' : 'your@email.com';
-    document.getElementById('message').placeholder = t.messageLabel;
-
-    // Footer
-    document.querySelector('.footer-text').textContent = t.footerText;
-
-    // Navigation
-    navItems.forEach(item => {
-        const id = item.getAttribute('href').replace('#', '');
-        const text = t.nav[id] || item.textContent.trim();
-        item.innerHTML = `<i class="fas fa-${id === 'home' ? 'home' : id === 'about' ? 'user' : id === 'projects' ? 'briefcase' : 'envelope'}"></i> ${text}`;
-    });
+    if (type === 'travel') {
+        return `
+        <div class="cover cover--phone"><div class="cover__grid"></div>
+            <div class="cover__phones">
+                <div class="phone"><div class="phone__screen">
+                    <b>Dan 2</b><span>Montmartre</span>
+                    <span class="phone__bar is-c"></span><span class="phone__bar"></span><span class="phone__bar"></span>
+                    <span>Plan B · kiša</span><span class="phone__bar"></span>
+                </div></div>
+                <div class="phone"><div class="phone__screen">
+                    <b>Izrazi</b><span>Restoran</span>
+                    <span class="phone__bar is-c"></span><span class="phone__bar"></span><span class="phone__bar is-c"></span><span class="phone__bar"></span>
+                    <span>offline ✓</span>
+                </div></div>
+            </div>
+        </div>`;
+    }
+    // terminal
+    return `
+    <div class="cover"><div class="cover__grid"></div>
+        <div class="cover__terminal">
+            <div><span class="c">$</span> <span class="w">npm run dev</span></div>
+            <div>› campaign <span class="w">"restorani"</span> · Beograd · max 25</div>
+            <div>› serper: <span class="w">25</span> rezultata</div>
+            <div>› crawl <span class="w">bistro-example.rs</span> … robots.txt <span class="g">ok</span></div>
+            <div>› kontakti: <span class="w">2</span> · izvor sačuvan</div>
+            <div>› ai score: <span class="c">82/100</span> · <span class="g">kvalifikovan</span></div>
+            <div>› draft ponude spreman · pdf <span class="g">✓</span></div>
+            <div>› smtp: <span class="w">TEST MODE</span></div>
+            <div>&nbsp;</div>
+            <div><span class="c">✓</span> kampanja završena · <span class="w">11</span> kvalifikovanih leadova</div>
+            <div>› dashboard: <span class="w">http://localhost:3030</span></div>
+            <div><span class="c">$</span> <span class="w">_</span></div>
+        </div>
+    </div>`;
 }
 
-// Scroll to top + progress circle
-const progressCircle = document.querySelector(".progress-ring__progress");
-const radius = progressCircle.r.baseVal.value;
-const circumference = 2 * Math.PI * radius;
-progressCircle.style.strokeDasharray = `${circumference} ${circumference}`;
-progressCircle.style.strokeDashoffset = circumference;
-
-function setProgress(percent) {
-    const offset = circumference - (percent / 100) * circumference;
-    progressCircle.style.strokeDashoffset = offset;
+function renderFeatured() {
+    $('#featured').innerHTML = FEATURED.map((p, i) => {
+        const num = String(i + 1).padStart(2, '0');
+        const media = p.media.img
+            ? `<div class="window"><div class="window__bar"><i></i><i></i><i></i><span>${p.media.label}</span></div><img src="${p.media.img}" alt="${p.title} — ${pick(p.type)}" loading="lazy" width="1440" height="900"></div>`
+            : `<div class="window"><div class="window__bar"><i></i><i></i><i></i><span>${p.media.label}</span></div>${coverMarkup(p.media.cover, p)}</div>`;
+        const badge = p.badge ? pick(p.badge) : p.status === 'dev' ? t('projects.soon') : t('projects.private');
+        return `
+        <article class="feature" style="--c:${p.color}">
+            <div class="feature__mediawrap reveal">
+                <a href="${p.repo}" target="_blank" rel="noopener" class="feature__media tilt" data-tilt="4" aria-label="${p.title} — GitHub">
+                    ${media}
+                </a>
+            </div>
+            <div class="feature__body">
+                <div class="feature__meta reveal">
+                    <span class="feature__num">${num}</span>
+                    <span>${p.year}</span>
+                    <span class="feature__type">${pick(p.type)}</span>
+                    <span class="feature__badge">${badge}</span>
+                </div>
+                <h3 class="feature__title reveal" data-delay="1">${p.title}</h3>
+                <p class="feature__desc reveal" data-delay="1">${pick(p.desc)}</p>
+                <ul class="feature__list reveal" data-delay="2">${pick(p.points).map((x) => `<li>${x}</li>`).join('')}</ul>
+                <ul class="chips reveal" data-delay="2">${p.stack.map((s) => `<li class="chip">${s}</li>`).join('')}</ul>
+                <div class="feature__links reveal" data-delay="3">
+                    <a href="${p.repo}" target="_blank" rel="noopener" class="link-arrow"><i class="fa-brands fa-github"></i> ${t('projects.code')} <i class="fa-solid fa-arrow-up-right"></i></a>
+                    ${p.live ? `<a href="${p.live}" target="_blank" rel="noopener" class="link-arrow">${t('projects.live')} <i class="fa-solid fa-arrow-up-right"></i></a>` : ''}
+                </div>
+            </div>
+        </article>`;
+    }).join('');
 }
 
-function debounce(func, wait) {
-    let timeout;
-    return function executedFunction(...args) {
-        const later = () => {
-            clearTimeout(timeout);
-            func(...args);
-        };
-        clearTimeout(timeout);
-        timeout = setTimeout(later, wait);
+let currentFilter = 'all';
+
+function renderProjects() {
+    $('#project-grid').innerHTML = PROJECTS.map((p, i) => `
+        <article class="card reveal ${currentFilter !== 'all' && p.cat !== currentFilter ? 'is-hidden' : ''}" data-cat="${p.cat}" data-delay="${i % 3}">
+            <a class="card__media" href="${p.live || p.repo}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                <img src="${p.img}" alt="" loading="lazy" width="1440" height="900">
+            </a>
+            <div class="card__body">
+                <div class="card__top"><span>${p.cat === 'html' ? 'HTML & CSS' : p.cat === 'js' ? 'JavaScript' : 'React'}</span><span>${p.year}</span></div>
+                <h4 class="card__title">${pick(p.title)}</h4>
+                <p class="card__desc">${pick(p.desc)}</p>
+                <p class="card__tech">// ${p.tech}</p>
+                <div class="card__links">
+                    ${p.live ? `<a href="${p.live}" target="_blank" rel="noopener" class="link-arrow">${t('projects.live')} <i class="fa-solid fa-arrow-up-right"></i></a>` : ''}
+                    <a href="${p.repo}" target="_blank" rel="noopener" class="link-arrow">${t('projects.code')} <i class="fa-solid fa-arrow-up-right"></i></a>
+                </div>
+            </div>
+        </article>`).join('');
+}
+
+function renderJourney() {
+    const line = '<li class="timeline__line" aria-hidden="true"><span></span></li>';
+    $('#timeline').innerHTML = line + JOURNEY.map((s) => `
+        <li class="tl reveal">
+            <span class="tl__date">${pick(s.date)}</span>
+            <div>
+                <h3 class="tl__title">${pick(s.title)}</h3>
+                <p class="tl__desc">${pick(s.desc)}</p>
+                ${s.tags.length ? `<ul class="chips">${s.tags.map((x) => `<li class="chip">${x}</li>`).join('')}</ul>` : ''}
+            </div>
+        </li>`).join('');
+}
+
+/* ---------- i18n ---------- */
+
+function applyTranslations() {
+    $$('[data-i18n]').forEach((el) => {
+        const v = t(el.dataset.i18n);
+        if (typeof v === 'string') el.textContent = v;
+    });
+    $$('[data-i18n-html]').forEach((el) => {
+        const v = t(el.dataset.i18nHtml);
+        if (typeof v === 'string') el.innerHTML = v;
+    });
+    splitHeroTitle();
+}
+
+function renderAll() {
+    renderStack();
+    renderFeatured();
+    renderProjects();
+    renderJourney();
+    applyTranslations();
+    bindDynamic();
+}
+
+function setLang(next) {
+    lang = next;
+    root.setAttribute('lang', lang);
+    try { localStorage.setItem('nd-lang', lang); } catch (e) {}
+    const main = $('#main');
+    main.style.transition = 'opacity .25s';
+    main.style.opacity = '0';
+    setTimeout(() => {
+        renderAll();
+        $$('.reveal').forEach((el) => el.classList.add('is-visible'));
+        main.style.opacity = '1';
+        syncNavIndicator();
+    }, reduceMotion ? 0 : 250);
+}
+
+$('#lang-toggle').addEventListener('click', () => setLang(lang === 'sr' ? 'en' : 'sr'));
+
+/* ---------- Hero title split ---------- */
+
+function splitHeroTitle() {
+    const title = $('#hero-title');
+    const walk = (node, counter) => {
+        [...node.childNodes].forEach((child) => {
+            if (child.nodeType === 3) {
+                const frag = document.createDocumentFragment();
+                child.textContent.split(/(\s+)/).forEach((part) => {
+                    if (!part) return;
+                    if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+                    const w = document.createElement('span');
+                    w.className = 'word';
+                    w.innerHTML = `<span style="--i:${counter.i++}">${part}</span>`;
+                    frag.appendChild(w);
+                });
+                child.replaceWith(frag);
+            } else if (child.nodeType === 1) {
+                walk(child, counter);
+            }
+        });
     };
+    walk(title, { i: 0 });
 }
 
-window.addEventListener("scroll", debounce(() => {
-    const scrollTop = window.scrollY;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const scrollPercent = (docHeight > 0) ? (scrollTop / docHeight) * 100 : 0;
-    setProgress(scrollPercent);
+/* ---------- Theme ---------- */
 
-    scrollTopBtn.style.display = scrollTop > 100 ? "flex" : "none";
+const themeBtn = $('#theme-toggle');
 
-    // Scroll Reveal
-    document.querySelectorAll('.scroll-reveal').forEach(section => {
-        const sectionTop = section.getBoundingClientRect().top;
-        if (sectionTop < window.innerHeight * 0.8) {
-            section.classList.add('visible');
-        }
+function setTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    $('meta[name="theme-color"]').setAttribute('content', theme === 'dark' ? '#0d0d0c' : '#f3f0e8');
+    try { localStorage.setItem('nd-theme', theme); } catch (e) {}
+}
+
+themeBtn.addEventListener('click', (e) => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    if (!document.startViewTransition || reduceMotion) { setTheme(next); return; }
+
+    const r = themeBtn.getBoundingClientRect();
+    const x = r.left + r.width / 2;
+    const y = r.top + r.height / 2;
+    const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+
+    document.startViewTransition(() => setTheme(next)).ready.then(() => {
+        root.animate(
+            { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
+            { duration: 700, easing: 'cubic-bezier(.77,0,.175,1)', pseudoElement: '::view-transition-new(root)' }
+        );
     });
-
-    // Sticky nav active state
-    const sections = document.querySelectorAll('.preview-section, .hero-preview');
-    let currentSection = '';
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        if (window.scrollY >= sectionTop - 100) currentSection = section.getAttribute('id');
-    });
-    navItems.forEach(item => {
-        item.classList.remove('active');
-        if (item.getAttribute('href') === `#${currentSection}`) item.classList.add('active');
-    });
-}, 100));
-
-// Scroll to top button
-scrollTopBtn.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    setProgress(0);
 });
 
-// Form submit demo
+/* ---------- Header, nav, mobile menu ---------- */
+
+const header = $('#header');
+const navLinks = $$('.nav__link');
+const indicator = $('.nav__indicator');
+const hamburger = $('#hamburger-toggle');
+const mobileMenu = $('#mobile-menu');
+
+function syncNavIndicator() {
+    const active = $('.nav__link.is-active');
+    if (!active) { indicator.style.opacity = '0'; return; }
+    indicator.style.opacity = '1';
+    indicator.style.width = `${active.offsetWidth}px`;
+    indicator.style.transform = `translateX(${active.offsetLeft}px)`;
+}
+
+function toggleMenu(open) {
+    const isOpen = open ?? !mobileMenu.classList.contains('is-open');
+    mobileMenu.classList.toggle('is-open', isOpen);
+    hamburger.classList.toggle('is-active', isOpen);
+    hamburger.setAttribute('aria-expanded', String(isOpen));
+    mobileMenu.setAttribute('aria-hidden', String(!isOpen));
+    body.classList.toggle('menu-open', isOpen);
+}
+
+hamburger.addEventListener('click', () => toggleMenu());
+$$('.mobile-menu__link').forEach((a) => a.addEventListener('click', () => toggleMenu(false)));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggleMenu(false); });
+window.addEventListener('resize', () => { if (innerWidth > 1080) toggleMenu(false); syncNavIndicator(); });
+
+const sections = $$('main section[id]');
+let activeId = null;
+
+function updateActiveSection() {
+    const line = innerHeight * .4;
+    let id = sections[0].id;
+    sections.forEach((s) => { if (s.getBoundingClientRect().top <= line) id = s.id; });
+    // na dnu stranice uvek je poslednja sekcija aktivna
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) id = sections[sections.length - 1].id;
+    if (id === activeId) return;
+    activeId = id;
+    navLinks.forEach((l) => {
+        const on = l.getAttribute('href') === `#${id}`;
+        l.classList.toggle('is-active', on);
+        if (on) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current');
+    });
+    syncNavIndicator();
+}
+
+/* ---------- Scroll: progress, header, to-top, timeline ---------- */
+
+const progressBar = $('.scroll-progress span');
+const toTop = $('#scroll-top-btn');
+const ring = $('.progress-ring__progress');
+const circumference = 2 * Math.PI * ring.r.baseVal.value;
+ring.style.strokeDasharray = `${circumference} ${circumference}`;
+ring.style.strokeDashoffset = circumference;
+
+let lastY = 0;
+let ticking = false;
+
+function onScroll() {
+    const y = window.scrollY;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const pct = max > 0 ? y / max : 0;
+
+    progressBar.style.transform = `scaleX(${pct})`;
+    ring.style.strokeDashoffset = circumference - pct * circumference;
+    toTop.classList.toggle('is-visible', y > 400);
+
+    header.classList.toggle('is-scrolled', y > 20);
+    const hide = y > lastY && y > 400 && !mobileMenu.classList.contains('is-open');
+    header.classList.toggle('is-hidden', hide);
+    lastY = y;
+    updateActiveSection();
+
+    const tl = $('#timeline');
+    if (tl) {
+        const r = tl.getBoundingClientRect();
+        const p = Math.min(1, Math.max(0, (innerHeight * .6 - r.top) / r.height));
+        tl.style.setProperty('--progress', p);
+        $('.timeline__line span', tl).style.setProperty('--progress', p);
+        $$('.tl', tl).forEach((item) => {
+            item.classList.toggle('is-active', item.getBoundingClientRect().top < innerHeight * .6);
+        });
+    }
+    ticking = false;
+}
+
+window.addEventListener('scroll', () => {
+    if (!ticking) { requestAnimationFrame(onScroll); ticking = true; }
+}, { passive: true });
+
+toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
+
+/* ---------- Reveal & counters ---------- */
+
+const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        revealObserver.unobserve(entry.target);
+    });
+}, { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+
+function observeReveals() {
+    $$('.reveal:not(.is-visible)').forEach((el) => revealObserver.observe(el));
+}
+
+const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = +el.dataset.target;
+        const dur = reduceMotion ? 0 : 1600;
+        const start = performance.now();
+        const step = (now) => {
+            const p = dur ? Math.min(1, (now - start) / dur) : 1;
+            el.textContent = Math.round(target * (1 - Math.pow(1 - p, 4)));
+            if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+        counterObserver.unobserve(el);
+    });
+}, { threshold: .6 });
+$$('.counter').forEach((c) => counterObserver.observe(c));
+
+/* ---------- Pointer effects ---------- */
+
+function bindTilt(el) {
+    if (!finePointer || reduceMotion || el.dataset.bound) return;
+    el.dataset.bound = '1';
+    const max = +el.dataset.tilt || 6;
+    el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width;
+        const py = (e.clientY - r.top) / r.height;
+        el.style.setProperty('--ry', `${(px - .5) * max * 2}deg`);
+        el.style.setProperty('--rx', `${(.5 - py) * max * 2}deg`);
+        el.style.setProperty('--mx', `${px * 100}%`);
+        el.style.setProperty('--my', `${py * 100}%`);
+    });
+    el.addEventListener('pointerleave', () => {
+        el.style.setProperty('--rx', '0deg');
+        el.style.setProperty('--ry', '0deg');
+    });
+}
+
+function bindSpotlight(el) {
+    if (!finePointer || el.dataset.spot) return;
+    el.dataset.spot = '1';
+    el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        el.style.setProperty('--my', `${e.clientY - r.top}px`);
+    });
+}
+
+function bindMagnetic(el) {
+    if (!finePointer || reduceMotion || el.dataset.mag) return;
+    el.dataset.mag = '1';
+    el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        const x = e.clientX - r.left - r.width / 2;
+        const y = e.clientY - r.top - r.height / 2;
+        el.style.transform = `translate(${x * .22}px, ${y * .3}px)`;
+    });
+    el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+}
+
+// Custom cursor
+const cursor = $('.cursor');
+if (finePointer && !reduceMotion) {
+    const dot = $('.cursor__dot');
+    const ringEl = $('.cursor__ring');
+    let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
+
+    window.addEventListener('pointermove', (e) => {
+        mx = e.clientX; my = e.clientY;
+        dot.style.transform = `translate(${mx}px, ${my}px) translate(-50%, -50%)`;
+        cursor.classList.remove('is-hidden');
+    });
+    document.addEventListener('pointerleave', () => cursor.classList.add('is-hidden'));
+
+    (function loop() {
+        rx += (mx - rx) * .16;
+        ry += (my - ry) * .16;
+        ringEl.style.transform = `translate(${rx}px, ${ry}px) translate(-50%, -50%)`;
+        requestAnimationFrame(loop);
+    })();
+
+    document.addEventListener('pointerover', (e) => {
+        cursor.classList.toggle('is-hover', !!e.target.closest('a, button, .chip, input, textarea'));
+    });
+} else {
+    cursor.remove();
+}
+
+// Hero glow follows the pointer a little
+if (finePointer && !reduceMotion) {
+    const glow = $('.hero__glow');
+    $('.hero').addEventListener('pointermove', (e) => {
+        glow.style.setProperty('--gx', `${(e.clientX / innerWidth - .5) * -80}px`);
+        glow.style.setProperty('--gy', `${(e.clientY / innerHeight - .5) * -80}px`);
+    });
+}
+
+/* ---------- Filters ---------- */
+
+$$('.filter').forEach((btn) => {
+    btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        $$('.filter').forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle('is-active', on);
+            b.setAttribute('aria-selected', String(on));
+        });
+        let n = 0;
+        $$('#project-grid .card').forEach((card) => {
+            const show = currentFilter === 'all' || card.dataset.cat === currentFilter;
+            card.classList.remove('is-entering');
+            card.classList.toggle('is-hidden', !show);
+            if (show) {
+                card.classList.add('is-visible');
+                card.style.setProperty('--n', n++);
+                void card.offsetWidth;
+                card.classList.add('is-entering');
+            }
+        });
+    });
+});
+
+/* ---------- Contact ---------- */
+
+const toastEl = $('.toast');
+let toastTimer;
+function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 2600);
+}
+
+$('#copy-email').addEventListener('click', async (e) => {
+    const value = e.currentTarget.dataset.copy;
+    try { await navigator.clipboard.writeText(value); toast(t('form.copied')); }
+    catch (err) { window.location.href = `mailto:${value}`; }
+});
+
+const form = $('.contact-form');
+const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const name = document.getElementById('name').value;
-    const email = document.getElementById('email').value;
-    const message = document.getElementById('message').value;
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (name && email && message && emailRegex.test(email)) {
-        alert(translations[lang].alertSuccess);
-        form.reset();
-    } else {
-        alert(translations[lang].alertError);
+    const fields = {
+        name: $('#name'),
+        email: $('#email'),
+        message: $('#message')
+    };
+    const valid = {
+        name: fields.name.value.trim().length > 1,
+        email: emailRe.test(fields.email.value.trim()),
+        message: fields.message.value.trim().length > 0
+    };
+    let ok = true;
+    Object.entries(fields).forEach(([key, input]) => {
+        const wrap = input.closest('.field');
+        wrap.classList.remove('is-invalid');
+        if (!valid[key]) { void wrap.offsetWidth; wrap.classList.add('is-invalid'); ok = false; }
+    });
+    if (!ok) return;
+
+    const subject = `${t('form.subject')} — ${fields.name.value.trim()}`;
+    const bodyText = `${fields.message.value.trim()}\n\n— ${fields.name.value.trim()} (${fields.email.value.trim()})`;
+    toast(t('form.ok'));
+    window.location.href = `mailto:dackovicnikola1@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+    form.reset();
+});
+
+$$('.field input, .field textarea').forEach((input) => {
+    input.addEventListener('input', () => input.closest('.field').classList.remove('is-invalid'));
+});
+
+/* ---------- Misc ---------- */
+
+$('#year').textContent = new Date().getFullYear();
+
+function updateTime() {
+    const el = $('#local-time');
+    if (!el) return;
+    el.textContent = new Intl.DateTimeFormat('sr-RS', {
+        hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Europe/Belgrade'
+    }).format(new Date());
+}
+updateTime();
+setInterval(updateTime, 30000);
+
+function bindDynamic() {
+    $$('.tilt').forEach(bindTilt);
+    $$('.spotlight').forEach(bindSpotlight);
+    $$('.magnetic').forEach(bindMagnetic);
+    observeReveals();
+}
+
+/* ---------- Loader & init ---------- */
+
+renderAll();
+onScroll();
+
+(function runLoader() {
+    const loader = $('.loader');
+    const num = $('#loader-num');
+    const bar = $('.loader__bar');
+    body.classList.add('is-loading');
+
+    const finish = () => {
+        loader.classList.add('is-done');
+        body.classList.remove('is-loading');
+        setTimeout(() => root.classList.add('is-ready'), reduceMotion ? 0 : 350);
+    };
+
+    if (reduceMotion || sessionStorage.getItem('nd-loaded')) {
+        num.textContent = '100';
+        finish();
+        return;
     }
-});
 
-// Loader
-window.addEventListener('load', () => {
-    setTimeout(() => {
-        document.querySelector('.loader-wrapper').classList.add('hide');
-    }, 2000); // 2000ms = 2 sekunde
-});
+    const dur = 1300;
+    const start = performance.now();
+    let loaded = document.readyState === 'complete';
+    window.addEventListener('load', () => { loaded = true; });
 
-// Initial language update
-updateLanguage();
+    const tick = (now) => {
+        let p = Math.min(1, (now - start) / dur);
+        if (!loaded) p = Math.min(p, .9);
+        const eased = 1 - Math.pow(1 - p, 3);
+        num.textContent = Math.round(eased * 100);
+        bar.style.setProperty('--p', eased);
+        if (p < 1) requestAnimationFrame(tick);
+        else {
+            try { sessionStorage.setItem('nd-loaded', '1'); } catch (e) {}
+            setTimeout(finish, 150);
+        }
+    };
+    requestAnimationFrame(tick);
+})();

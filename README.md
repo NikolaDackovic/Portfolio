@@ -1,22 +1,52 @@
-# Nikola Dacković - Portfolio
+# Nikola Dacković — Portfolio
 
-Welcome to my personal portfolio website! This project is a showcase of my frontend development journey and the skills I have gained while learning and building projects in **HTML, CSS, and JavaScript**.  
+Lični portfolio sajt: ko sam, šta znam i na čemu radim.
 
-The goal of this portfolio is to present my work in a clean and structured way, making it easy for visitors to explore my projects, learn about my skills, and get in touch with me. It reflects my approach to frontend development: attention to detail, responsive design, and practical functionality.  
+🔗 **Live:** https://nikoladackovic.github.io/Portfolio/
 
-## What’s included
-- **About Me** – a section that highlights my background, experience, and passion for web development.  
-- **Projects** – a collection of projects I have built during my learning process, including live demos and links to GitHub repositories. Each project demonstrates different skills, from DOM manipulation and JavaScript logic to responsive layouts and interactive UI.  
-- **Contact** – a section for anyone to reach out for collaboration, feedback, or professional opportunities.  
+## Šta je unutra
 
-This portfolio also demonstrates my understanding of:  
-- **HTML5** for semantic markup and accessibility  
-- **CSS3** including Flexbox, Grid, and animations  
-- **JavaScript** for interactivity, DOM manipulation, and basic logic  
-- **Responsive Design** to ensure the website looks good on all devices  
+- **Hero** sa kratkim predstavljanjem, statistikom i preuzimanjem CV-a
+- **O meni**: pozadina, način rada i osnovne informacije
+- **Stack**: tehnologije grupisane po oblastima (frontend, mobilno, backend, baze, AI, alati)
+- **Projekti**: istaknuti proizvodi (Servio, Metis Fit, Titlo, Car OS, AI Prospect Finder, Octopos, Pariz Offline) i projekti sa učenja sa filterom
+- **Put**: timeline od prve HTML stranice do TypeScript proizvoda, plus obrazovanje
+- **Kontakt**: forma koja otvara email klijent sa popunjenom porukom, kopiranje email adrese
 
-By building this portfolio, I aimed to create a personal space where I can not only showcase my projects but also document my growth as a frontend developer. It serves as a live example of my coding skills, design sense, and ability to organize and present information effectively.  
+## Tehnički
 
-🔗 Live Demo: https://nikoladackovic.github.io/Portfolio/
+Čist HTML, CSS i JavaScript, bez frameworka i bez build koraka.
 
-📩 Contact: **dackovicnikola1@gmail.com**
+- Tamna i svetla tema sa kružnom tranzicijom (View Transitions API), pamti se izbor
+- Srpski / engleski; svi tekstovi su u `src/data.js`, pamti se izbor
+- Scroll reveal i brojači preko `IntersectionObserver`-a
+- Tilt i spotlight efekti na karticama, magnetna dugmad, custom kursor (samo miš)
+- Indikator aktivne sekcije, traka napretka i dugme „na vrh” sa prstenom
+- Poštuje `prefers-reduced-motion`; responzivno od 320px naviše
+
+## Struktura
+
+```
+index.html
+src/
+  style.css      stilovi i teme (CSS varijable)
+  data.js        prevodi, stack, projekti, timeline
+  script.js      renderovanje i interakcije
+  assets/
+    pictures/    fotografija, logo, CV
+    projects/    snimci ekrana projekata
+```
+
+Nov projekat se dodaje kao objekat u `FEATURED` ili `PROJECTS` u `src/data.js`.
+
+## Lokalno pokretanje
+
+Bilo koji statički server, na primer:
+
+```bash
+npx http-server .
+```
+
+## Kontakt
+
+📩 dackovicnikola1@gmail.com · [LinkedIn](https://www.linkedin.com/in/nikola-dackovic/) · [GitHub](https://github.com/NikolaDackovic)

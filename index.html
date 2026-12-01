@@ -1,192 +1,424 @@
 <!DOCTYPE html>
-<html lang="sr">
+<html lang="sr" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfolio Nikole Dackovića, frontend developera specijalizovanog za React i moderni web razvoj.">
-    <meta name="keywords" content="frontend developer, React, JavaScript, web razvoj, portfolio">
-    <title>Nikola Dacković Portfolio</title>
-    <link rel="stylesheet" href="./src/style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="icon" href="./src/assets/pictures/ND.png" type="image/png" sizes="64x64">
-    <link rel="apple-touch-icon" href="./src/assets/pictures/ND.png" sizes="180x180">
-    <link rel="icon" href="./src/assets/pictures/ND.png" type="image/png" sizes="32x32">
-</head>
-<body id="home" class="dark">
+    <title>Nikola Dacković — Frontend / Full-stack Developer</title>
+    <meta name="description" content="Nikola Dacković — frontend developer iz Beograda. React, TypeScript i Node.js. Gradim kompletne proizvode: POS sisteme, mobilne aplikacije, alate za titlove i infotainment interfejse.">
+    <meta name="keywords" content="Nikola Dacković, frontend developer, full-stack, React, TypeScript, Node.js, Beograd, portfolio">
+    <meta name="author" content="Nikola Dacković">
+    <meta name="theme-color" content="#0d0d0c">
 
-<!--LOADERS-->
-<div class="loader-wrapper">
-    <div class="loader">
-        <span class="loader-text">Loading</span>
-        <span class="load"></span>
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Nikola Dacković — Frontend / Full-stack Developer">
+    <meta property="og:description" content="React, TypeScript i Node.js. Kompletni proizvodi, od interfejsa do baze.">
+    <meta property="og:url" content="https://nikoladackovic.github.io/Portfolio/">
+    <meta property="og:image" content="https://nikoladackovic.github.io/Portfolio/src/assets/pictures/slika.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="./src/assets/pictures/ND.png" type="image/png">
+    <link rel="apple-touch-icon" href="./src/assets/pictures/ND.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="./src/style.css">
+
+    <script>
+        // Tema i jezik pre prvog iscrtavanja, da ne bi treperilo
+        (function () {
+            try {
+                var t = localStorage.getItem('nd-theme');
+                if (t) document.documentElement.setAttribute('data-theme', t);
+                var l = localStorage.getItem('nd-lang');
+                if (l) document.documentElement.setAttribute('lang', l);
+            } catch (e) {}
+        })();
+    </script>
+</head>
+<body>
+
+<a class="skip-link" href="#main" data-i18n="skip">Preskoči na sadržaj</a>
+
+<!-- Loader -->
+<div class="loader" aria-hidden="true">
+    <div class="loader__inner">
+        <span class="loader__name">Nikola Dacković</span>
+        <span class="loader__count"><span id="loader-num">0</span>%</span>
+    </div>
+    <div class="loader__bar"><span></span></div>
+</div>
+
+<div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"></span></div>
+<div class="scroll-progress" aria-hidden="true"><span></span></div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- Header -->
+<header class="header" id="header">
+    <div class="header__inner container">
+        <a href="#home" class="logo" aria-label="Nikola Dacković, početak stranice">
+            <img src="./src/assets/pictures/ND.png" alt="" width="34" height="34">
+            <span class="logo__text">Nikola<span>.</span></span>
+        </a>
+
+        <nav class="nav" aria-label="Glavna navigacija">
+            <span class="nav__indicator" aria-hidden="true"></span>
+            <a href="#about" class="nav__link" data-i18n="nav.about">O meni</a>
+            <a href="#stack" class="nav__link" data-i18n="nav.stack">Stack</a>
+            <a href="#projects" class="nav__link" data-i18n="nav.projects">Projekti</a>
+            <a href="#journey" class="nav__link" data-i18n="nav.journey">Put</a>
+            <a href="#contact" class="nav__link" data-i18n="nav.contact">Kontakt</a>
+        </nav>
+
+        <div class="header__controls">
+            <button id="lang-toggle" class="icon-btn lang-btn" aria-label="Promeni jezik">
+                <span class="lang-btn__opt" data-lang="sr">SR</span><span class="lang-btn__sep">/</span><span class="lang-btn__opt" data-lang="en">EN</span>
+            </button>
+            <button id="theme-toggle" class="icon-btn" aria-label="Promeni temu">
+                <svg class="theme-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                    <mask id="moon-mask"><rect width="24" height="24" fill="#fff"/><circle class="theme-icon__mask" cx="17" cy="7" r="6" fill="#000"/></mask>
+                    <circle class="theme-icon__core" cx="12" cy="12" r="5.5" mask="url(#moon-mask)" fill="currentColor"/>
+                    <g class="theme-icon__rays" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <line x1="12" y1="1.5" x2="12" y2="3.5"/><line x1="12" y1="20.5" x2="12" y2="22.5"/>
+                        <line x1="1.5" y1="12" x2="3.5" y2="12"/><line x1="20.5" y1="12" x2="22.5" y2="12"/>
+                        <line x1="4.6" y1="4.6" x2="6" y2="6"/><line x1="18" y1="18" x2="19.4" y2="19.4"/>
+                        <line x1="4.6" y1="19.4" x2="6" y2="18"/><line x1="18" y1="6" x2="19.4" y2="4.6"/>
+                    </g>
+                </svg>
+            </button>
+            <a href="#contact" class="btn btn--small btn--accent header__cta magnetic" data-i18n="nav.cta">Zaposli me</a>
+            <button id="hamburger-toggle" class="hamburger" aria-label="Otvori meni" aria-expanded="false" aria-controls="mobile-menu">
+                <span></span><span></span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- Mobilni meni -->
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <nav class="mobile-menu__nav" aria-label="Mobilna navigacija">
+        <a href="#about" class="mobile-menu__link"><span>01</span><b data-i18n="nav.about">O meni</b></a>
+        <a href="#stack" class="mobile-menu__link"><span>02</span><b data-i18n="nav.stack">Stack</b></a>
+        <a href="#projects" class="mobile-menu__link"><span>03</span><b data-i18n="nav.projects">Projekti</b></a>
+        <a href="#journey" class="mobile-menu__link"><span>04</span><b data-i18n="nav.journey">Put</b></a>
+        <a href="#contact" class="mobile-menu__link"><span>05</span><b data-i18n="nav.contact">Kontakt</b></a>
+    </nav>
+    <div class="mobile-menu__foot">
+        <a href="mailto:dackovicnikola1@gmail.com">dackovicnikola1@gmail.com</a>
+        <div class="mobile-menu__social">
+            <a href="https://github.com/NikolaDackovic" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/nikola-dackovic/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
     </div>
 </div>
 
-<div class="portfolio-preview">
+<main id="main">
 
-    <!-- Header & Navigation -->
-    <header class="preview-header">
-        <img id="logo" src="./src/assets/pictures/ndnd.png" alt="Logo Nikole Dackovića" class="logo">
-        <button id="hamburger-toggle" class="btn hamburger-btn" aria-label="Otvori navigacioni meni">
-            <i class="fas fa-bars"></i>
-        </button>
-        <nav class="preview-nav">
-            <a href="#home" id="home-link" class="nav-item active" aria-current="page" data-text-sr="Početna" data-text-en="Home">
-                <i class="fas fa-home"></i> Početna
-            </a>
-            <a href="#about" id="about-link" class="nav-item" data-text-sr="O meni" data-text-en="About Me">
-                <i class="fas fa-user"></i> O meni
-            </a>
-            <a href="#projects" id="projects-link" class="nav-item" data-text-sr="Projekti" data-text-en="Projects">
-                <i class="fas fa-briefcase"></i> Projekti
-            </a>
-            <a href="#contact" id="contact-link" class="nav-item" data-text-sr="Kontakt" data-text-en="Contact">
-                <i class="fas fa-envelope"></i> Kontakt
-            </a>
-        </nav>
-        <div class="header-right-controls">
-            <button id="theme-toggle" class="btn" aria-label="Promeni temu"><i class="fas fa-moon"></i></button>
-            <button id="lang-toggle" class="btn lang-btn">EN / SR</button>
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero__bg" aria-hidden="true">
+            <div class="hero__grid"></div>
+            <div class="hero__glow"></div>
         </div>
-    </header>
 
-    <!-- Main Content -->
-    <main class="preview-content">
-        <!-- Hero Section -->
-        <section class="hero-preview" id="hero">
-            <div class="hero-layout">
-                <div class="hero-left">
-                    <div class="image-container">
-                        <img src="./src/assets/pictures/slika.jpg" alt="Portret Nikole Dackovića, frontend developera" class="profile-img" loading="lazy">
-                    </div>
-                    <div class="hero-buttons">
-                        <a href="#projects" class="btn btn-work-btn">Vidi moj rad</a>
-                        <a href="./src/assets/pictures/cv.pdf" class="btn cv-btn" download>Preuzmi moj CV</a>
-                    </div>
+        <div class="container hero__layout">
+            <div class="hero__content">
+                <p class="hero__status">
+                    <span class="pulse" aria-hidden="true"></span>
+                    <span data-i18n="hero.status">Dostupan za posao — Beograd / remote</span>
+                </p>
+
+                <h1 class="hero__title" id="hero-title" data-i18n-html="hero.title">
+                    Frontend developer koji gradi <em>kompletne proizvode.</em>
+                </h1>
+
+                <p class="hero__lead" data-i18n-html="hero.lead">
+                    Ja sam <strong>Nikola Dacković</strong>. Pravim brze, pristupačne interfejse u Reactu i TypeScriptu, a kada projekat traži, i API, bazu i sve između.
+                </p>
+
+                <div class="hero__actions">
+                    <a href="#projects" class="btn btn--accent magnetic">
+                        <span data-i18n="hero.ctaWork">Pogledaj projekte</span>
+                        <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+                    </a>
+                    <a href="./src/assets/pictures/cv.pdf" class="btn btn--ghost magnetic" download>
+                        <span data-i18n="hero.ctaCv">Preuzmi CV</span>
+                        <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>
+                    </a>
                 </div>
-                <div class="hero-right">
-                    <h2 id="hero-title">Pozdrav, ja sam <span>Nikola Dacković</span></h2>
-                    <p id="header-desc"><strong>Developer | React | Modern Web Development</strong></p>
-                    <p id="hero-desc">Strastveni frontend developer s fokusom na moderni i responzivni web development</p>
-                </div>
+
+                <ul class="hero__social" aria-label="Društvene mreže">
+                    <li><a href="https://github.com/NikolaDackovic" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a></li>
+                    <li><a href="https://www.linkedin.com/in/nikola-dackovic/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a></li>
+                    <li><a href="mailto:dackovicnikola1@gmail.com" aria-label="Email"><i class="fa-solid fa-at"></i></a></li>
+                </ul>
             </div>
-        </section>
 
-        <!-- About Section -->
-        <section class="preview-section about-section scroll-reveal" id="about">
-            <h2 id="about-title">O meni</h2>
-            <p id="about-desc"></p>
-        </section>
-
-        <!-- Skills Section -->
-        <section class="preview-section skills-section scroll-reveal" id="skills">
-            <h2 id="skills-title">Veštine</h2>
-            <div class="skills-container">
-                <div class="skill skill-html"><i class="fab fa-html5"></i> HTML</div>
-                <div class="skill skill-css"><i class="fab fa-css3-alt"></i> CSS</div>
-                <div class="skill skill-js"><i class="fab fa-js"></i> JavaScript</div>
-                <div class="skill skill-react"><i class="fab fa-react"></i> React</div>
-                <div class="skill skill-git"><i class="fab fa-git-alt"></i> Git</div>
-                <div class="skill skill-api"><i class="fas fa-server"></i> API</div>
-                <div class="skill skill-github"><i class="fab fa-github"></i> GitHub</div>
-                <div class="skill skill-figma"><i class="fab fa-figma"></i> Figma</div>
-            </div>
-        </section>
-
-        <!-- Projects Section -->
-        <section class="preview-section projects-section scroll-reveal" id="projects">
-            <h2 id="projects-title">Projekti</h2>
-            <div class="project-grid">
-                <div class="project-card">
-                    <img src="./src/assets/pictures/project1.png" alt="Prikaz Dice Game projekta" class="project-img" loading="lazy">
-                    <div class="project-info">
-                        <h4 id="proj1-title">Igra kockica</h4>
-                        <p id="proj1-desc">Jednostavna JavaScript igrica za dvoje igrača koja se zasniva na bacanju kockica i skupljanju poena.</p>
-                        <p class="project-techs">// HTML, CSS, JavaScript</p>
-                        <a href="https://nikoladackovic.github.io/JS-mini-game/" class="project-link"><i class="fas fa-external-link-alt"></i></a>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <img src="./src/assets/pictures/project2.png" alt="Prikaz Omnifood sajta" class="project-img" loading="lazy">
-                    <div class="project-info">
-                        <h4 id="proj2-title">Omnifood sajt</h4>
-                        <p id="proj2-desc">Responzivni sajt napravljen u HTML-u i CSS-u, fokusiran na moderni dizajn i prilagođavanje svim uređajima.</p>
-                        <p class="project-techs">// HTML, CSS</p>
-                        <a href="https://nikoladackovic.github.io/Omnifood.web/" class="project-link"><i class="fas fa-external-link-alt"></i></a>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <img src="./src/assets/pictures/project3.png" alt="Prikaz igre Guess My Number" class="project-img" loading="lazy">
-                    <div class="project-info">
-                        <h4 id="proj3-title">Pogodi moj broj</h4>
-                        <p id="proj3-desc">JavaScript igrica u kojoj igrač pokušava da pogodi nasumično generisan broj uz povratne informacije u realnom vremenu.</p>
-                        <p class="project-techs">// HTML, CSS, JavaScript</p>
-                        <a href="https://nikoladackovic.github.io/Guess-my-number-/" class="project-link"><i class="fas fa-external-link-alt"></i></a>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <img src="./src/assets/pictures/project4.png" alt="Prikaz E-commerce prodavnice" class="project-img" loading="lazy">
-                    <div class="project-info">
-                        <h4 id="proj4-title">E-commerce prodavnica</h4>
-                        <p id="proj4-desc">React aplikacija koja simulira online prodavnicu igračaka sa funkcionalnostima korpe i modernim korisničkim interfejsom.</p>
-                        <p class="project-techs">// React, JavaScript, CSS</p>
-                        <a href="https://github.com/NikolaDackovic/Shop" class="project-link"><i class="fas fa-external-link-alt"></i></a>
-                    </div>
-                </div>
-                <div class="project-card new-project-card">
-                    <div class="project-in-progress">
-                        <h4 id="proj5-title">Portfolio generator</h4>
-                        <span class="in-progress-badge">U izradi</span>
-                    </div>
-                    <div class="project-info">
-                        <p id="proj5-desc">Ova aplikacija omogućava generisanje portfolia na osnovu unetih podataka, uz podršku za različite teme i prilagođavanja.</p>
-                        <p class="project-techs">// React, Vite, Tailwind CSS</p>
-                        <a href="#" class="project-link disabled"><i class="fas fa-external-link-alt"></i></a>
+            <div class="hero__visual">
+                <div class="portrait tilt" data-tilt="8">
+                    <img src="./src/assets/pictures/slika.jpg" alt="Nikola Dacković" class="portrait__img" width="420" height="520" fetchpriority="high">
+                    <div class="portrait__shine" aria-hidden="true"></div>
+                    <div class="portrait__tag portrait__tag--1"><i class="fa-brands fa-react"></i> React</div>
+                    <div class="portrait__tag portrait__tag--2"><span class="ts-badge">TS</span> TypeScript</div>
+                    <div class="portrait__tag portrait__tag--3"><i class="fa-brands fa-node-js"></i> Node.js</div>
+                    <div class="portrait__card">
+                        <span class="portrait__card-label" data-i18n="hero.now">Trenutno radim na</span>
+                        <span class="portrait__card-value">Metis Fit · Servio</span>
                     </div>
                 </div>
             </div>
-        </section>
+        </div>
 
-        <!-- Contact Section -->
-        <section class="preview-section contact-section scroll-reveal" id="contact">
-            <h2 id="contact-title">Kontakt</h2>
-            <form class="contact-form">
-                <div class="form-group">
-                    <label for="name" data-sr="Ime" data-en="Name">Ime</label>
-                    <input type="text" id="name" placeholder="Vaše ime" required>
+        <div class="container">
+            <dl class="stats">
+                <div class="stat reveal">
+                    <dt data-i18n="stats.repos">javnih repozitorijuma</dt>
+                    <dd><span class="counter" data-target="28">0</span></dd>
                 </div>
-                <div class="form-group">
-                    <label for="email" data-sr="Email" data-en="Email">Email</label>
-                    <input type="email" id="email" placeholder="vas@email.com" required>
+                <div class="stat reveal" data-delay="1">
+                    <dt data-i18n="stats.products">proizvoda u TypeScriptu</dt>
+                    <dd><span class="counter" data-target="5">0</span></dd>
                 </div>
-                <div class="form-group">
-                    <label for="message" data-sr="Poruka" data-en="Message">Poruka</label>
-                    <textarea id="message" placeholder="Vaša poruka..." required></textarea>
+                <div class="stat reveal" data-delay="2">
+                    <dt data-i18n="stats.tests">automatskih testova</dt>
+                    <dd><span class="counter" data-target="440">0</span>+</dd>
                 </div>
-                <button type="submit" class="btn" id="send-btn">Pošalji poruku</button>
-            </form>
-            <div class="social-links">
-                <a href="https://www.linkedin.com/in/nikola-dackovic/" target="_blank"><i class="fab fa-linkedin"></i></a>
-                <a href="https://github.com/NikolaDackovic" target="_blank"><i class="fab fa-github"></i></a>
+                <div class="stat reveal" data-delay="3">
+                    <dt data-i18n="stats.hours">sati kurseva</dt>
+                    <dd><span class="counter" data-target="300">0</span>+</dd>
+                </div>
+            </dl>
+        </div>
+
+        <a href="#about" class="scroll-hint" aria-label="Skroluj dole">
+            <span></span>
+        </a>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+            <span>React</span><i>✦</i><span>TypeScript</span><i>✦</i><span>Node.js</span><i>✦</i><span>PostgreSQL</span><i>✦</i><span>React Native</span><i>✦</i><span>NestJS</span><i>✦</i><span>Tailwind CSS</span><i>✦</i><span>Three.js</span><i>✦</i><span>Vite</span><i>✦</i><span>PWA</span><i>✦</i>
+            <span>React</span><i>✦</i><span>TypeScript</span><i>✦</i><span>Node.js</span><i>✦</i><span>PostgreSQL</span><i>✦</i><span>React Native</span><i>✦</i><span>NestJS</span><i>✦</i><span>Tailwind CSS</span><i>✦</i><span>Three.js</span><i>✦</i><span>Vite</span><i>✦</i><span>PWA</span><i>✦</i>
+        </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section class="section about" id="about">
+        <div class="container">
+            <header class="section__head reveal">
+                <span class="section__index">01</span>
+                <h2 class="section__title" data-i18n="about.title">O meni</h2>
+            </header>
+
+            <div class="about__grid">
+                <div class="about__text">
+                    <p class="about__big reveal" data-i18n-html="about.big">
+                        Volim da stvari <em>rade</em>, a ne samo da izgledaju dobro na snimku ekrana.
+                    </p>
+                    <p class="reveal" data-delay="1" data-i18n="about.p1"></p>
+                    <p class="reveal" data-delay="2" data-i18n="about.p2"></p>
+                    <p class="reveal" data-delay="3" data-i18n="about.p3"></p>
+                </div>
+
+                <aside class="about__facts">
+                    <div class="fact reveal">
+                        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                        <div><span class="fact__label" data-i18n="facts.location">Lokacija</span><span class="fact__value" data-i18n="facts.locationV">Beograd, Srbija</span></div>
+                    </div>
+                    <div class="fact reveal" data-delay="1">
+                        <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
+                        <div><span class="fact__label" data-i18n="facts.role">Tražim</span><span class="fact__value" data-i18n="facts.roleV">Frontend / Full-stack poziciju</span></div>
+                    </div>
+                    <div class="fact reveal" data-delay="2">
+                        <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+                        <div><span class="fact__label" data-i18n="facts.edu">Obrazovanje</span><span class="fact__value" data-i18n="facts.eduV">Finansijski menadžment, 2025</span></div>
+                    </div>
+                    <div class="fact reveal" data-delay="3">
+                        <i class="fa-solid fa-language" aria-hidden="true"></i>
+                        <div><span class="fact__label" data-i18n="facts.langs">Jezici</span><span class="fact__value" data-i18n="facts.langsV">Srpski (maternji), engleski</span></div>
+                    </div>
+                    <div class="fact reveal" data-delay="4">
+                        <i class="fa-solid fa-clock" aria-hidden="true"></i>
+                        <div><span class="fact__label" data-i18n="facts.time">Lokalno vreme</span><span class="fact__value"><span id="local-time">--:--</span> · CET</span></div>
+                    </div>
+                </aside>
             </div>
-        </section>
-    </main>
 
-    <!-- Scroll to top -->
-    <button id="scroll-top-btn">
-        <svg class="progress-ring" width="50" height="50">
-            <circle class="progress-ring__bg" stroke="#cfd8dc" stroke-width="5" fill="transparent" r="20" cx="25" cy="25"/>
-            <circle class="progress-ring__progress" stroke="#3b82f6" stroke-width="5" fill="transparent" r="20" cx="25" cy="25"/>
-            <path class="progress-ring__arrow" d="M25 15 L20 25 L25 22 L30 25 Z" transform="rotate(90 25 25)" fill="#3b82f6"/>
-        </svg>
-    </button>
-</div>
+            <div class="values">
+                <article class="value spotlight reveal">
+                    <span class="value__num">/01</span>
+                    <h3 data-i18n="values.v1t">Proizvod, ne demo</h3>
+                    <p data-i18n="values.v1d"></p>
+                </article>
+                <article class="value spotlight reveal" data-delay="1">
+                    <span class="value__num">/02</span>
+                    <h3 data-i18n="values.v2t">Detalji u interfejsu</h3>
+                    <p data-i18n="values.v2d"></p>
+                </article>
+                <article class="value spotlight reveal" data-delay="2">
+                    <span class="value__num">/03</span>
+                    <h3 data-i18n="values.v3t">Testovi i dokumentacija</h3>
+                    <p data-i18n="values.v3d"></p>
+                </article>
+            </div>
+        </div>
+    </section>
 
-<footer class="site-footer">
-    <p class="footer-text">&copy; 2025 Nikola Dacković. Sva prava zadržana.</p>
+    <!-- STACK -->
+    <section class="section stack" id="stack">
+        <div class="container">
+            <header class="section__head reveal">
+                <span class="section__index">02</span>
+                <h2 class="section__title" data-i18n="stack.title">Stack i veštine</h2>
+                <p class="section__sub" data-i18n="stack.sub">Alati koje koristim u stvarnim projektima, ne samo na kursevima.</p>
+            </header>
+            <div class="stack__grid" id="stack-grid"></div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section projects" id="projects">
+        <div class="container">
+            <header class="section__head reveal">
+                <span class="section__index">03</span>
+                <h2 class="section__title" data-i18n="projects.title">Izabrani projekti</h2>
+                <p class="section__sub" data-i18n="projects.sub">Od prvih JavaScript igrica do POS sistema i mobilne aplikacije.</p>
+            </header>
+
+            <div class="featured" id="featured"></div>
+
+            <div class="more">
+                <div class="more__head reveal">
+                    <h3 class="more__title" data-i18n="projects.moreTitle">Projekti sa učenja</h3>
+                    <div class="filters" role="tablist" aria-label="Filter projekata">
+                        <button class="filter is-active" data-filter="all" role="tab" aria-selected="true" data-i18n="filters.all">Svi</button>
+                        <button class="filter" data-filter="react" role="tab" aria-selected="false">React</button>
+                        <button class="filter" data-filter="js" role="tab" aria-selected="false">JavaScript</button>
+                        <button class="filter" data-filter="html" role="tab" aria-selected="false">HTML &amp; CSS</button>
+                    </div>
+                </div>
+                <div class="grid" id="project-grid"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- JOURNEY -->
+    <section class="section journey" id="journey">
+        <div class="container">
+            <header class="section__head reveal">
+                <span class="section__index">04</span>
+                <h2 class="section__title" data-i18n="journey.title">Put do sada</h2>
+                <p class="section__sub" data-i18n="journey.sub">Kako sam od prve HTML stranice stigao do proizvoda sa stotinama testova.</p>
+            </header>
+
+            <ol class="timeline" id="timeline">
+                <li class="timeline__line" aria-hidden="true"><span></span></li>
+            </ol>
+
+            <div class="edu">
+                <div class="edu__card spotlight reveal">
+                    <i class="fa-solid fa-building-columns" aria-hidden="true"></i>
+                    <h3 data-i18n="edu.school">Visoka poslovna škola, Beograd</h3>
+                    <p data-i18n="edu.schoolD">Finansijski menadžment · 2025</p>
+                </div>
+                <div class="edu__card spotlight reveal" data-delay="1">
+                    <i class="fa-solid fa-code" aria-hidden="true"></i>
+                    <h3 data-i18n="edu.course1">Frontend razvoj — Udemy</h3>
+                    <p data-i18n="edu.course1D">HTML, CSS, JavaScript, React · 300+ sati</p>
+                </div>
+                <div class="edu__card spotlight reveal" data-delay="2">
+                    <i class="fa-solid fa-database" aria-hidden="true"></i>
+                    <h3 data-i18n="edu.course2">SQL osnove — Udemy</h3>
+                    <p data-i18n="edu.course2D">Upiti, JOIN-ovi, dizajn baze</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact">
+        <div class="container">
+            <div class="contact__layout">
+                <div class="contact__intro">
+                    <header class="section__head section__head--left reveal">
+                        <span class="section__index">05</span>
+                        <h2 class="section__title contact__title" data-i18n-html="contact.title">Hajde da napravimo nešto <em>zajedno.</em></h2>
+                    </header>
+                    <p class="contact__lead reveal" data-i18n="contact.lead"></p>
+
+                    <ul class="contact__list reveal">
+                        <li>
+                            <span class="contact__label">Email</span>
+                            <span class="contact__row">
+                                <a href="mailto:dackovicnikola1@gmail.com" class="link-underline">dackovicnikola1@gmail.com</a>
+                                <button class="copy-btn" id="copy-email" data-copy="dackovicnikola1@gmail.com" aria-label="Kopiraj email"><i class="fa-regular fa-copy"></i></button>
+                            </span>
+                        </li>
+                        <li>
+                            <span class="contact__label" data-i18n="contact.phone">Telefon</span>
+                            <a href="tel:+381693099449" class="link-underline">+381 69 309 9449</a>
+                        </li>
+                        <li>
+                            <span class="contact__label" data-i18n="contact.socials">Mreže</span>
+                            <span class="contact__row">
+                                <a href="https://www.linkedin.com/in/nikola-dackovic/" target="_blank" rel="noopener" class="link-underline">LinkedIn ↗</a>
+                                <a href="https://github.com/NikolaDackovic" target="_blank" rel="noopener" class="link-underline">GitHub ↗</a>
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+
+                <form class="contact-form spotlight reveal" novalidate>
+                    <div class="field">
+                        <input type="text" id="name" name="name" placeholder=" " autocomplete="name" required>
+                        <label for="name" data-i18n="form.name">Ime</label>
+                        <span class="field__error" data-i18n="form.errName">Unesite ime.</span>
+                    </div>
+                    <div class="field">
+                        <input type="email" id="email" name="email" placeholder=" " autocomplete="email" required>
+                        <label for="email" data-i18n="form.email">Email</label>
+                        <span class="field__error" data-i18n="form.errEmail">Unesite ispravan email.</span>
+                    </div>
+                    <div class="field">
+                        <textarea id="message" name="message" rows="5" placeholder=" " required></textarea>
+                        <label for="message" data-i18n="form.message">Poruka</label>
+                        <span class="field__error" data-i18n="form.errMessage">Poruka je prazna.</span>
+                    </div>
+                    <button type="submit" class="btn btn--accent btn--block magnetic" id="send-btn">
+                        <span data-i18n="form.send">Pošalji poruku</span>
+                        <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                    </button>
+                    <p class="form-note" data-i18n="form.note">Poruka se otvara u vašem email klijentu, spremna za slanje.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container footer__inner">
+        <p class="footer__big" aria-hidden="true">Nikola Dacković</p>
+        <div class="footer__row">
+            <p>&copy; <span id="year">2026</span> Nikola Dacković. <span data-i18n="footer.rights">Sva prava zadržana.</span></p>
+            <p class="footer__made" data-i18n="footer.made">Dizajnirano i kodirano u Beogradu.</p>
+        </div>
+    </div>
 </footer>
 
+<!-- Scroll to top (prsten napretka) -->
+<button id="scroll-top-btn" class="to-top" aria-label="Nazad na vrh">
+    <svg class="progress-ring" width="52" height="52" viewBox="0 0 52 52" aria-hidden="true">
+        <circle class="progress-ring__bg" r="22" cx="26" cy="26"/>
+        <circle class="progress-ring__progress" r="22" cx="26" cy="26"/>
+    </svg>
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+</button>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+<script src="./src/data.js"></script>
 <script src="./src/script.js"></script>
 </body>
 </html>
