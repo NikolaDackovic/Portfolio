@@ -83,18 +83,26 @@ function renderFeatured() {
     $('#featured').innerHTML = FEATURED.map((p, i) => {
         const num = String(i + 1).padStart(2, '0');
         const badge = p.badge ? pick(p.badge) : p.status === 'dev' ? t('projects.soon') : t('projects.private');
-        const primary = p.live || p.repo;
         const logo = p.logo
             ? `<img class="feature__logo ${p.logoWide ? 'feature__logo--wide' : ''}" src="${p.logo}" alt="" loading="lazy">`
             : '';
         const host = p.live ? p.live.replace(/^https?:\/\//, '').replace(/\/$/, '') : '';
 
+        // Slika vodi na domen; bez domena na GitHub; privatan kod bez domena otvara popup
+        const media = p.live || !p.private
+            ? `<a href="${p.live || p.repo}" target="_blank" rel="noopener" class="feature__media" aria-label="${p.title}${host ? ' — ' + host : ' — GitHub'}">${mediaMarkup(p)}</a>`
+            : `<button type="button" class="feature__media" data-code-request="${p.title}" aria-label="${p.title} — ${t('projects.codeRequest')}">${mediaMarkup(p)}</button>`;
+
+        const codeLink = p.private
+            ? `<button type="button" class="link-arrow" data-code-request="${p.title}"><i class="fa-solid fa-lock"></i> ${t('projects.codeRequest')}</button>`
+            : p.repo
+                ? `<a href="${p.repo}" target="_blank" rel="noopener" class="link-arrow"><i class="fa-brands fa-github"></i> ${t('projects.code')} <i class="fa-solid fa-arrow-up-right"></i></a>`
+                : '';
+
         return `
         <article class="feature" style="--c:${p.color}">
             <div class="feature__mediawrap reveal">
-                <a href="${primary}" target="_blank" rel="noopener" class="feature__media" aria-label="${p.title}${host ? ' — ' + host : ' — GitHub'}">
-                    ${mediaMarkup(p)}
-                </a>
+                ${media}
             </div>
             <div class="feature__body">
                 <div class="feature__meta reveal">
@@ -112,7 +120,7 @@ function renderFeatured() {
                 <ul class="chips reveal" data-delay="2">${p.stack.map((s) => `<li class="chip">${s}</li>`).join('')}</ul>
                 <div class="feature__links reveal" data-delay="3">
                     ${p.live ? `<a href="${p.live}" target="_blank" rel="noopener" class="btn btn--small btn--accent">${t('projects.visit')}${host.length <= 22 ? ' · ' + host : ''} <i class="fa-solid fa-arrow-up-right"></i></a>` : ''}
-                    ${p.repo ? `<a href="${p.repo}" target="_blank" rel="noopener" class="link-arrow"><i class="fa-brands fa-github"></i> ${t('projects.code')} <i class="fa-solid fa-arrow-up-right"></i></a>` : ''}
+                    ${codeLink}
                 </div>
             </div>
         </article>`;
@@ -560,6 +568,32 @@ form.addEventListener('submit', async (e) => {
 
 $$('.field input, .field textarea').forEach((input) => {
     input.addEventListener('input', () => input.closest('.field').classList.remove('is-invalid'));
+});
+
+/* ---------- Kod na upit (popup) ---------- */
+
+const codeModal = $('#code-modal');
+let requestedProject = '';
+
+document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('[data-code-request]');
+    if (!trigger) return;
+    e.preventDefault();
+    requestedProject = trigger.dataset.codeRequest;
+    $('#modal-text').innerHTML = t('modal.text').replace('{p}', `<b>${requestedProject}</b>`);
+    codeModal.showModal();
+});
+
+$('#modal-close').addEventListener('click', () => codeModal.close());
+
+// Klik van prozora zatvara popup
+codeModal.addEventListener('click', (e) => { if (e.target === codeModal) codeModal.close(); });
+
+$('#modal-cta').addEventListener('click', () => {
+    codeModal.close();
+    $('#message').value = t('modal.prefill').replace('{p}', requestedProject);
+    $('#contact').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+    setTimeout(() => $('#name').focus({ preventScroll: true }), reduceMotion ? 0 : 700);
 });
 
 /* ---------- Misc ---------- */

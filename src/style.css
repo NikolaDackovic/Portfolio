@@ -1421,6 +1421,55 @@ html[lang="en"] .lang-btn__opt[data-lang="en"] { color: var(--text); }
 .progress-ring__bg { stroke: var(--line); }
 .progress-ring__progress { stroke: var(--accent); stroke-linecap: round; }
 
+/* ---------- Modal (kod na upit) ---------- */
+button.feature__media { width: 100%; text-align: left; cursor: pointer; font: inherit; color: inherit; }
+.feature__links button.link-arrow { padding: 0 0 2px; }
+
+.modal {
+    margin: auto;
+    width: min(440px, calc(100% - 2rem));
+    padding: 0;
+    border: 1px solid var(--line-strong);
+    border-radius: 22px;
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow);
+}
+.modal::backdrop {
+    background: rgba(5, 5, 4, .6);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+.modal[open] { animation: modalIn .45s var(--ease-out); }
+.modal[open]::backdrop { animation: fadeIn .35s ease; }
+@keyframes modalIn {
+    from { opacity: 0; transform: translateY(16px) scale(.97); }
+    to { opacity: 1; transform: none; }
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.modal__inner { padding: 2rem; }
+.modal__icon {
+    display: grid;
+    place-items: center;
+    width: 48px; height: 48px;
+    margin-bottom: 1.25rem;
+    border-radius: 14px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 1.1rem;
+}
+.modal__title {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 600;
+    letter-spacing: -.03em;
+    margin-bottom: .6rem;
+}
+.modal__text { color: var(--muted); margin-bottom: 1.75rem; }
+.modal__text b { color: var(--text); }
+.modal__actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.modal__actions .btn { height: 46px; flex: 1 1 auto; }
+
 /* ---------- Toast ---------- */
 .toast {
     position: fixed;

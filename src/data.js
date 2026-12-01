@@ -49,9 +49,17 @@ const I18N = {
             visit: 'Poseti sajt',
             soon: 'U razvoju',
             private: 'Lokalna aplikacija',
-            liveBadge: 'Uživo'
+            liveBadge: 'Uživo',
+            codeRequest: 'Kod na upit'
         },
         filters: { all: 'Svi' },
+        modal: {
+            title: 'Kod je privatan',
+            text: 'Izvorni kod projekta {p} nije javan. Rado ću ga pokazati uživo na razgovoru ili otvoriti pristup za pregled. Pošaljite upit i javiću se.',
+            cta: 'Pošalji upit',
+            close: 'Zatvori',
+            prefill: 'Zdravo Nikola, zanima me uvid u kod projekta {p}.'
+        },
         experience: { title: 'Iskustvo', sub: 'Gde sam radio i šta sam tamo naučio.', present: 'danas' },
         journey: { title: 'Put do sada', sub: 'Kako sam od prve HTML stranice stigao do proizvoda koji rade uživo.' },
         edu: {
@@ -130,9 +138,17 @@ const I18N = {
             visit: 'Visit site',
             soon: 'In development',
             private: 'Local app',
-            liveBadge: 'Live'
+            liveBadge: 'Live',
+            codeRequest: 'Code on request'
         },
         filters: { all: 'All' },
+        modal: {
+            title: 'The code is private',
+            text: 'The source code for {p} isn\'t public. I\'m happy to walk you through it in an interview or grant read access. Send a request and I\'ll get back to you.',
+            cta: 'Send a request',
+            close: 'Close',
+            prefill: 'Hi Nikola, I\'d like to see the code for {p}.'
+        },
         experience: { title: 'Experience', sub: 'Where I\'ve worked and what I learned there.', present: 'present' },
         journey: { title: 'The journey so far', sub: 'How I went from my first HTML page to products running live.' },
         edu: {
@@ -232,6 +248,7 @@ const STACK = [
 const FEATURED = [
     {
         id: 'metis-chat',
+        private: true,
         color: '#8b5cf6',
         title: 'Metis Chatbots',
         year: '2026',
@@ -252,6 +269,7 @@ const FEATURED = [
     },
     {
         id: 'servio',
+        private: true,
         color: '#e3121a',
         title: 'Servio',
         logo: IMG + 'servio-mark.png',
@@ -267,7 +285,6 @@ const FEATURED = [
             en: ['Floor map, split checks, transfers and voids with waiter PIN', 'Real-time KDS over WebSocket and a Print Bridge for ESC/POS printers', 'Admin with inventory, recipes, margins and stock counts; 190+ tests']
         },
         stack: ['TypeScript', 'React', 'NestJS', 'PostgreSQL', 'Drizzle', 'WebSocket'],
-        repo: GH + 'Servio-app',
         media: {
             img: IMG + 'servio-floor.jpg', label: 'servio · sala',
             extra: [IMG + 'servio-pos.jpg', IMG + 'servio-admin.jpg']
@@ -275,6 +292,7 @@ const FEATURED = [
     },
     {
         id: 'metis-fit',
+        private: true,
         color: '#ff5a1f',
         title: 'Metis Fit',
         logo: IMG + 'metis-fit-logo.png',
@@ -292,7 +310,6 @@ const FEATURED = [
             en: ['Memberships, QR check-in, lockers, group classes and trainers', 'Workout plans by muscle group, calorie tracking, challenges and a leaderboard', 'Row-level security, shared zod schemas, sr / en / ru translations']
         },
         stack: ['React Native', 'Expo', 'React', 'Express', 'PostgreSQL', 'Supabase', 'Turborepo'],
-        repo: GH + 'Metis-Fit',
         live: 'https://fit.metis.rs/',
         media: { phones: [IMG + 'metis-fit-home.jpg', IMG + 'metis-fit-workout.jpg'], label: 'fit.metis.rs' }
     },
