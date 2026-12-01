@@ -6,13 +6,13 @@ Lični portfolio sajt: ko sam, šta znam i na čemu radim.
 
 ## Šta je unutra
 
-- **Hero** sa kratkim predstavljanjem, statistikom i preuzimanjem CV-a
+- **Hero** sa kratkim predstavljanjem, statistikom i preuzimanjem CV-a (prati jezik sajta)
 - **O meni**: pozadina, način rada i osnovne informacije
 - **Stack**: tehnologije grupisane po oblastima (frontend, mobilno, backend, baze, AI, alati)
 - **Projekti**: istaknuti proizvodi (Metis Chatbots, Servio, Metis Fit, Titlo, Car OS, Octopos, Pariz Offline, AI Prospect Finder) koji vode direktno na domen kada su uživo, i projekti sa učenja sa filterom
 - **Iskustvo**: radno iskustvo (Metis Chatbots, Octopos, Asseco SEE, Popaye, Princess Cruises)
 - **Put**: timeline od prve HTML stranice do TypeScript proizvoda, plus obrazovanje
-- **Kontakt**: forma koja otvara email klijent sa popunjenom porukom, kopiranje email adrese
+- **Kontakt**: forma koja šalje poruku direktno na email (Web3Forms), kopiranje email adrese, CV na srpskom i engleskom
 
 ## Tehnički
 
@@ -34,7 +34,7 @@ src/
   data.js        prevodi, stack, projekti, iskustvo, timeline
   script.js      renderovanje i interakcije
   assets/
-    pictures/    fotografija, logo, CV
+    pictures/    fotografija, logo, CV (cv-sr.pdf, cv-en.pdf)
     projects/    snimci ekrana projekata
 ```
 

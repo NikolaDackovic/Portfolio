@@ -196,6 +196,11 @@ function applyTranslations() {
         if (typeof v === 'string') el.innerHTML = v;
     });
     splitHeroTitle();
+
+    // CV na jeziku sajta
+    const cvBtn = $('#cv-btn');
+    cvBtn.href = `./src/assets/pictures/cv-${lang}.pdf`;
+    cvBtn.setAttribute('download', `Nikola-Dackovic-CV-${lang.toUpperCase()}.pdf`);
 }
 
 function renderAll() {
@@ -504,7 +509,7 @@ const CONTACT_EMAIL = 'dackovicnikola1@gmail.com';
    - Ako je upisan WEB3FORMS_KEY (besplatan ključ sa web3forms.com), koristi se Web3Forms.
    - Inače FormSubmit (bez naloga; prvu poruku treba potvrditi linkom iz mejla).
    - Ako servis ne odgovori za 12 s, poruka se otvara u email klijentu posetioca. */
-const WEB3FORMS_KEY = '';
+const WEB3FORMS_KEY = '8d11439d-91a9-48d3-901c-26cf28c19f31';
 
 function buildRequest({ name, email, message }) {
     const subject = `${t('form.subject')} — ${name}`;
