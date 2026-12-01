@@ -83,6 +83,10 @@ function mediaMarkup(p) {
 const codeButton = (title) =>
     `<button type="button" class="link-arrow" data-code-request="${title}"><i class="fa-solid fa-lock"></i> ${t('projects.codeRequest')}</button>`;
 
+const codeLinkFor = (title, repoUrl) => repoUrl
+    ? `<a href="${repoUrl}" target="_blank" rel="noopener" class="link-arrow"><i class="fa-brands fa-github"></i> ${t('projects.code')} <i class="fa-solid fa-arrow-up-right"></i></a>`
+    : codeButton(title);
+
 function renderFeatured() {
     $('#featured').innerHTML = FEATURED.map((p, i) => {
         const num = String(i + 1).padStart(2, '0');
@@ -93,11 +97,13 @@ function renderFeatured() {
         const host = p.live ? p.live.replace(/^https?:\/\//, '').replace(/\/$/, '') : '';
 
         // Slika vodi na domen; bez domena na GitHub; privatan kod bez domena otvara popup
-        const media = p.live
-            ? `<a href="${p.live}" target="_blank" rel="noopener" class="feature__media" aria-label="${p.title} — ${host}">${mediaMarkup(p)}</a>`
+        const mediaHref = p.live || (p.openCode && p.repo);
+        const media = mediaHref
+            ? `<a href="${mediaHref}" target="_blank" rel="noopener" class="feature__media" aria-label="${p.title} — ${host || 'GitHub'}">${mediaMarkup(p)}</a>`
             : `<button type="button" class="feature__media" data-code-request="${p.title}" aria-label="${p.title} — ${t('projects.codeRequest')}">${mediaMarkup(p)}</button>`;
 
-        const codeLink = codeButton(p.title);
+        const openRepo = p.openCode ? p.repo : null;
+        const codeLink = codeLinkFor(p.title, openRepo);
 
         return `
         <article class="feature" style="--c:${p.color}">
@@ -155,8 +161,8 @@ let currentFilter = 'all';
 function renderProjects() {
     $('#project-grid').innerHTML = PROJECTS.map((p, i) => `
         <article class="card reveal ${currentFilter !== 'all' && p.cat !== currentFilter ? 'is-hidden' : ''}" data-cat="${p.cat}" data-delay="${i % 3}">
-            ${p.live
-                ? `<a class="card__media" href="${p.live}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${p.img}" alt="" loading="lazy" width="1440" height="900"></a>`
+            ${p.live || p.repo
+                ? `<a class="card__media" href="${p.live || p.repo}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${p.img}" alt="" loading="lazy" width="1440" height="900"></a>`
                 : `<button type="button" class="card__media" data-code-request="${pick(p.title)}" tabindex="-1" aria-hidden="true"><img src="${p.img}" alt="" loading="lazy" width="1440" height="900"></button>`}
             <div class="card__body">
                 <div class="card__top"><span>${p.cat === 'html' ? 'HTML & CSS' : p.cat === 'js' ? 'JavaScript' : 'React'}</span><span>${p.year}</span></div>
@@ -165,7 +171,7 @@ function renderProjects() {
                 <p class="card__tech">// ${p.tech}</p>
                 <div class="card__links">
                     ${p.live ? `<a href="${p.live}" target="_blank" rel="noopener" class="link-arrow">${t('projects.live')} <i class="fa-solid fa-arrow-up-right"></i></a>` : ''}
-                    ${codeButton(pick(p.title))}
+                    ${codeLinkFor(pick(p.title), p.repo)}
                 </div>
             </div>
         </article>`).join('');

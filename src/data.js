@@ -334,6 +334,7 @@ const FEATURED = [
     },
     {
         id: 'caros',
+        openCode: true,
         color: '#2aa7ff',
         title: 'Car OS',
         year: '2026',
@@ -396,6 +397,7 @@ const FEATURED = [
     },
     {
         id: 'aifinder',
+        openCode: true,
         color: '#3ecf6e',
         title: 'AI Prospect Finder',
         year: '2026',
