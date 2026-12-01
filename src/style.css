@@ -1422,6 +1422,8 @@ html[lang="en"] .lang-btn__opt[data-lang="en"] { color: var(--text); }
 .progress-ring__progress { stroke: var(--accent); stroke-linecap: round; }
 
 /* ---------- Modal (kod na upit) ---------- */
+button.card__media { display: block; width: 100%; padding: 0; border: 0; cursor: pointer; }
+.card__links button.link-arrow { padding: 0 0 2px; }
 button.feature__media { width: 100%; text-align: left; cursor: pointer; font: inherit; color: inherit; }
 .feature__links button.link-arrow { padding: 0 0 2px; }
 

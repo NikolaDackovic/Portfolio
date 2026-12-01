@@ -79,6 +79,10 @@ function mediaMarkup(p) {
     </div>`;
 }
 
+// Kod se nikad ne otvara direktno: dugme otvara popup sa zahtevom za pristup
+const codeButton = (title) =>
+    `<button type="button" class="link-arrow" data-code-request="${title}"><i class="fa-solid fa-lock"></i> ${t('projects.codeRequest')}</button>`;
+
 function renderFeatured() {
     $('#featured').innerHTML = FEATURED.map((p, i) => {
         const num = String(i + 1).padStart(2, '0');
@@ -89,15 +93,11 @@ function renderFeatured() {
         const host = p.live ? p.live.replace(/^https?:\/\//, '').replace(/\/$/, '') : '';
 
         // Slika vodi na domen; bez domena na GitHub; privatan kod bez domena otvara popup
-        const media = p.live || !p.private
-            ? `<a href="${p.live || p.repo}" target="_blank" rel="noopener" class="feature__media" aria-label="${p.title}${host ? ' — ' + host : ' — GitHub'}">${mediaMarkup(p)}</a>`
+        const media = p.live
+            ? `<a href="${p.live}" target="_blank" rel="noopener" class="feature__media" aria-label="${p.title} — ${host}">${mediaMarkup(p)}</a>`
             : `<button type="button" class="feature__media" data-code-request="${p.title}" aria-label="${p.title} — ${t('projects.codeRequest')}">${mediaMarkup(p)}</button>`;
 
-        const codeLink = p.private
-            ? `<button type="button" class="link-arrow" data-code-request="${p.title}"><i class="fa-solid fa-lock"></i> ${t('projects.codeRequest')}</button>`
-            : p.repo
-                ? `<a href="${p.repo}" target="_blank" rel="noopener" class="link-arrow"><i class="fa-brands fa-github"></i> ${t('projects.code')} <i class="fa-solid fa-arrow-up-right"></i></a>`
-                : '';
+        const codeLink = codeButton(p.title);
 
         return `
         <article class="feature" style="--c:${p.color}">
@@ -155,9 +155,9 @@ let currentFilter = 'all';
 function renderProjects() {
     $('#project-grid').innerHTML = PROJECTS.map((p, i) => `
         <article class="card reveal ${currentFilter !== 'all' && p.cat !== currentFilter ? 'is-hidden' : ''}" data-cat="${p.cat}" data-delay="${i % 3}">
-            <a class="card__media" href="${p.live || p.repo}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-                <img src="${p.img}" alt="" loading="lazy" width="1440" height="900">
-            </a>
+            ${p.live
+                ? `<a class="card__media" href="${p.live}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${p.img}" alt="" loading="lazy" width="1440" height="900"></a>`
+                : `<button type="button" class="card__media" data-code-request="${pick(p.title)}" tabindex="-1" aria-hidden="true"><img src="${p.img}" alt="" loading="lazy" width="1440" height="900"></button>`}
             <div class="card__body">
                 <div class="card__top"><span>${p.cat === 'html' ? 'HTML & CSS' : p.cat === 'js' ? 'JavaScript' : 'React'}</span><span>${p.year}</span></div>
                 <h4 class="card__title">${pick(p.title)}</h4>
@@ -165,7 +165,7 @@ function renderProjects() {
                 <p class="card__tech">// ${p.tech}</p>
                 <div class="card__links">
                     ${p.live ? `<a href="${p.live}" target="_blank" rel="noopener" class="link-arrow">${t('projects.live')} <i class="fa-solid fa-arrow-up-right"></i></a>` : ''}
-                    <a href="${p.repo}" target="_blank" rel="noopener" class="link-arrow">${t('projects.code')} <i class="fa-solid fa-arrow-up-right"></i></a>
+                    ${codeButton(pick(p.title))}
                 </div>
             </div>
         </article>`).join('');
@@ -499,8 +499,26 @@ const form = $('.contact-form');
 const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const CONTACT_EMAIL = 'dackovicnikola1@gmail.com';
-// FormSubmit prosleđuje poruke na email, bez sopstvenog servera
-const FORM_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
+
+/* Slanje forme bez sopstvenog servera.
+   - Ako je upisan WEB3FORMS_KEY (besplatan ključ sa web3forms.com), koristi se Web3Forms.
+   - Inače FormSubmit (bez naloga; prvu poruku treba potvrditi linkom iz mejla).
+   - Ako servis ne odgovori za 12 s, poruka se otvara u email klijentu posetioca. */
+const WEB3FORMS_KEY = '';
+
+function buildRequest({ name, email, message }) {
+    const subject = `${t('form.subject')} — ${name}`;
+    if (WEB3FORMS_KEY) {
+        return {
+            url: 'https://api.web3forms.com/submit',
+            body: { access_key: WEB3FORMS_KEY, name, email, message, subject, from_name: 'Portfolio', replyto: email }
+        };
+    }
+    return {
+        url: `https://formsubmit.co/ajax/${CONTACT_EMAIL}`,
+        body: { name, email, message, _subject: subject, _replyto: email, _template: 'table', _captcha: 'false' }
+    };
+}
 
 form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -536,18 +554,12 @@ form.addEventListener('submit', async (e) => {
     label.textContent = t('form.sending');
 
     try {
-        const res = await fetch(FORM_ENDPOINT, {
+        const { url, body } = buildRequest({ name, email, message });
+        const res = await fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify({
-                name,
-                email,
-                message,
-                _subject: `${t('form.subject')} — ${name}`,
-                _replyto: email,
-                _template: 'table',
-                _captcha: 'false'
-            })
+            body: JSON.stringify(body),
+            signal: AbortSignal.timeout ? AbortSignal.timeout(12000) : undefined
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok || String(data.success) === 'false') throw new Error(data.message || res.status);
