@@ -28,7 +28,7 @@ const I18N = {
             title: 'O meni',
             big: 'Volim kad stvari <em>stvarno rade</em>, a ne samo da lepo izgledaju na screenshotu.',
             p1: 'U IT-u sam od 2022. Počeo sam održavajući računare i mreže, zatim sam radio podršku za banke u Asseco SEE, a danas sam L2 support engineer u Octopos Software-u (POS sistemi za ugostiteljstvo). Svaki dan vidim kako se softver ponaša kod pravih korisnika: gde puca, šta ih zbunjuje i šta im zaista treba.',
-            p2: 'To iskustvo prenosim u sopstvene proizvode. Napravio sam Metis Chatbots, AI chatbot platformu za firme koja radi na metis.rs, Metis Fit aplikaciju za teretanu, Servio kasu za restorane, alat za titlove koji radi bez interneta i multimediju za svoj auto. Pišem testove i dokumentaciju i razmišljam o tome ko će aplikaciju koristiti.',
+            p2: 'To iskustvo prenosim u sopstvene proizvode. Napravio sam Metis Chatbots, AI chatbot platformu za firme koja radi na metis.rs, Metis Fit aplikaciju za teretanu, Servio kasu za restorane, alat za titlove koji radi bez interneta i multimediju za svoj auto. Pišem testove i dokumentaciju i razmišljam o tome ko će aplikaciju koristiti. AI alate i asistente za kodiranje koristim svakodnevno, za brže prototipove, testove i istraživanje rešenja, a AI inženjering i LLM-ovi su oblast koja me najviše zanima i u kojoj želim da rastem.',
             p3: 'Završio sam finansijski menadžment, a pre IT-a sam dve godine radio na kruzerima Princess Cruises. Odatle mi je ostao osećaj za korisnika, rad pod pritiskom i timski rad. Sledeći korak mi je developerska pozicija u timu koji pravi ozbiljan proizvod.'
         },
         facts: {
@@ -38,14 +38,6 @@ const I18N = {
             edu: 'Obrazovanje', eduV: 'Finansijski menadžment, 2025',
             langs: 'Jezici', langsV: 'Srpski (maternji), engleski',
             time: 'Lokalno vreme'
-        },
-        values: {
-            v1t: 'Proizvod, ne demo',
-            v1d: 'Metis Chatbots ima pretplatne planove i probni period, Metis Fit radi za pravu teretanu, Servio se instalira na kasu. Cilj mi je da aplikacija radi u stvarnom svetu, ne samo na demo podacima.',
-            v2t: 'Pogled iz podrške',
-            v2d: 'Kao support engineer svaki dan vidim šta korisnike muči. Zato pazim na stanja učitavanja, greške, prazne ekrane i rad bez interneta, jer to su stvari zbog kojih ljudi zovu podršku.',
-            v3t: 'Testovi i dokumentacija',
-            v3d: 'Servio ima 190+ testova, Titlo 250+. README, odluke i plan razvoja pišem paralelno sa kodom, da bi i neko drugi mogao da nastavi tamo gde sam stao.'
         },
         stack: { title: 'Stack i veštine', sub: 'Alati koje koristim u stvarnim projektima, ne samo na kursevima.' },
         projects: {
@@ -83,12 +75,14 @@ const I18N = {
         form: {
             name: 'Ime', email: 'Email', message: 'Poruka',
             send: 'Pošalji poruku',
-            note: 'Poruka se otvara u vašem email klijentu, spremna za slanje.',
+            note: 'Poruka stiže direktno na moj email. Odgovaram obično istog dana.',
+            sending: 'Šaljem…',
+            fallback: 'Slanje nije uspelo, otvaram email klijent…',
             errName: 'Unesite ime.',
             errEmail: 'Unesite ispravan email.',
             errMessage: 'Poruka je prazna.',
             subject: 'Poruka sa portfolija',
-            ok: 'Otvaram email klijent…',
+            ok: 'Hvala! Poruka je poslata, javljam se uskoro.',
             copied: 'Email kopiran'
         },
         footer: { rights: 'Sva prava zadržana.', made: 'Dizajnirano i kodirano u Beogradu.' }
@@ -115,7 +109,7 @@ const I18N = {
             title: 'About me',
             big: 'I like things that <em>actually work</em>, not just things that look good in a screenshot.',
             p1: 'I\'ve been in IT since 2022. I started by maintaining computers and networks, and after supporting banks at Asseco SEE, I now work as an L2 support engineer at Octopos Software (POS systems for hospitality). Every day I see how software behaves for real users: where it breaks, what confuses them and what they actually need.',
-            p2: 'I bring that experience into my own products. I built Metis Chatbots, an AI chatbot platform for businesses running at metis.rs, the Metis Fit gym app, the Servio restaurant POS, a subtitle tool that works offline and an infotainment system for my own car. I write tests and documentation, and I think about who will use the app.',
+            p2: 'I bring that experience into my own products. I built Metis Chatbots, an AI chatbot platform for businesses running at metis.rs, the Metis Fit gym app, the Servio restaurant POS, a subtitle tool that works offline and an infotainment system for my own car. I write tests and documentation, and I think about who will use the app. I use AI tools and coding assistants every day for faster prototyping, tests and research, and AI engineering with LLMs is the field that interests me most and where I want to grow.',
             p3: 'I have a degree in financial management, and before IT I spent two years working on Princess Cruises ships. That gave me a feel for users, working under pressure and teamwork. My next step is a developer role on a team building a serious product.'
         },
         facts: {
@@ -125,14 +119,6 @@ const I18N = {
             edu: 'Education', eduV: 'Financial Management, 2025',
             langs: 'Languages', langsV: 'Serbian (native), English',
             time: 'Local time'
-        },
-        values: {
-            v1t: 'Products, not demos',
-            v1d: 'Metis Chatbots has paid plans and a free trial, Metis Fit runs for a real gym, Servio installs on a till. My goal is software that works in the real world, not just on demo data.',
-            v2t: 'A support engineer\'s eye',
-            v2d: 'Working in support, I see every day what frustrates users. So I care about loading states, errors, empty screens and offline mode, because those are the things people call support about.',
-            v3t: 'Tests and documentation',
-            v3d: 'Servio has 190+ tests, Titlo 250+. I write READMEs, decisions and roadmaps alongside the code, so someone else can pick up where I left off.'
         },
         stack: { title: 'Stack & skills', sub: 'Tools I use in real projects, not just in courses.' },
         projects: {
@@ -170,12 +156,14 @@ const I18N = {
         form: {
             name: 'Name', email: 'Email', message: 'Message',
             send: 'Send message',
-            note: 'Your message opens in your email client, ready to send.',
+            note: 'Your message goes straight to my inbox. I usually reply the same day.',
+            sending: 'Sending…',
+            fallback: 'Sending failed, opening your email client…',
             errName: 'Please enter your name.',
             errEmail: 'Please enter a valid email.',
             errMessage: 'Message is empty.',
             subject: 'Message from portfolio',
-            ok: 'Opening your email client…',
+            ok: 'Thanks! Your message was sent, I\'ll get back to you soon.',
             copied: 'Email copied'
         },
         footer: { rights: 'All rights reserved.', made: 'Designed and coded in Belgrade.' }

@@ -408,18 +408,6 @@ function bindSpotlight(el) {
     });
 }
 
-function bindMagnetic(el) {
-    if (!finePointer || reduceMotion || el.dataset.mag) return;
-    el.dataset.mag = '1';
-    el.addEventListener('pointermove', (e) => {
-        const r = el.getBoundingClientRect();
-        const x = e.clientX - r.left - r.width / 2;
-        const y = e.clientY - r.top - r.height / 2;
-        el.style.transform = `translate(${x * .22}px, ${y * .3}px)`;
-    });
-    el.addEventListener('pointerleave', () => { el.style.transform = ''; });
-}
-
 // Custom cursor
 const cursor = $('.cursor');
 if (finePointer && !reduceMotion) {
@@ -502,7 +490,11 @@ $('#copy-email').addEventListener('click', async (e) => {
 const form = $('.contact-form');
 const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-form.addEventListener('submit', (e) => {
+const CONTACT_EMAIL = 'dackovicnikola1@gmail.com';
+// FormSubmit prosleđuje poruke na email, bez sopstvenog servera
+const FORM_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
+
+form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const fields = {
         name: $('#name'),
@@ -522,11 +514,48 @@ form.addEventListener('submit', (e) => {
     });
     if (!ok) return;
 
-    const subject = `${t('form.subject')} — ${fields.name.value.trim()}`;
-    const bodyText = `${fields.message.value.trim()}\n\n— ${fields.name.value.trim()} (${fields.email.value.trim()})`;
-    toast(t('form.ok'));
-    window.location.href = `mailto:dackovicnikola1@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
-    form.reset();
+    const name = fields.name.value.trim();
+    const email = fields.email.value.trim();
+    const message = fields.message.value.trim();
+    const btn = $('#send-btn');
+    const label = $('span', btn);
+
+    // Zamka za botove: ljudi ne vide ovo polje, botovi ga popune
+    if (form.querySelector('[name="_honey"]').value) return;
+
+    btn.disabled = true;
+    btn.classList.add('is-sending');
+    label.textContent = t('form.sending');
+
+    try {
+        const res = await fetch(FORM_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({
+                name,
+                email,
+                message,
+                _subject: `${t('form.subject')} — ${name}`,
+                _replyto: email,
+                _template: 'table',
+                _captcha: 'false'
+            })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || String(data.success) === 'false') throw new Error(data.message || res.status);
+
+        form.reset();
+        toast(t('form.ok'));
+    } catch (err) {
+        // Ako servis ne radi, poruka se otvara u email klijentu
+        toast(t('form.fallback'));
+        const body = `${message}\n\n— ${name} (${email})`;
+        window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t('form.subject') + ' — ' + name)}&body=${encodeURIComponent(body)}`;
+    } finally {
+        btn.disabled = false;
+        btn.classList.remove('is-sending');
+        label.textContent = t('form.send');
+    }
 });
 
 $$('.field input, .field textarea').forEach((input) => {
@@ -549,7 +578,6 @@ setInterval(updateTime, 30000);
 
 function bindDynamic() {
     $$('.spotlight').forEach(bindSpotlight);
-    $$('.magnetic').forEach(bindMagnetic);
     observeReveals();
 }
 

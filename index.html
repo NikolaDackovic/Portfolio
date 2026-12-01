@@ -88,7 +88,7 @@
                     </g>
                 </svg>
             </button>
-            <a href="#contact" class="btn btn--small btn--accent header__cta magnetic" data-i18n="nav.cta">Kontaktiraj me</a>
+            <a href="#contact" class="btn btn--small btn--accent header__cta" data-i18n="nav.cta">Kontaktiraj me</a>
             <button id="hamburger-toggle" class="hamburger" aria-label="Otvori meni" aria-expanded="false" aria-controls="mobile-menu">
                 <span></span><span></span>
             </button>
@@ -140,11 +140,11 @@
                 </p>
 
                 <div class="hero__actions">
-                    <a href="#projects" class="btn btn--accent magnetic">
+                    <a href="#projects" class="btn btn--accent">
                         <span data-i18n="hero.ctaWork">Pogledaj projekte</span>
                         <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
                     </a>
-                    <a href="./src/assets/pictures/cv.pdf" class="btn btn--ghost magnetic" download>
+                    <a href="./src/assets/pictures/cv.pdf" class="btn btn--ghost" download>
                         <span data-i18n="hero.ctaCv">Preuzmi CV</span>
                         <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>
                     </a>
@@ -249,24 +249,6 @@
                         <div><span class="fact__label" data-i18n="facts.time">Lokalno vreme</span><span class="fact__value"><span id="local-time">--:--</span> · CET</span></div>
                     </div>
                 </aside>
-            </div>
-
-            <div class="values">
-                <article class="value spotlight reveal">
-                    <span class="value__num">/01</span>
-                    <h3 data-i18n="values.v1t">Proizvod, ne demo</h3>
-                    <p data-i18n="values.v1d"></p>
-                </article>
-                <article class="value spotlight reveal" data-delay="1">
-                    <span class="value__num">/02</span>
-                    <h3 data-i18n="values.v2t">Pogled iz podrške</h3>
-                    <p data-i18n="values.v2d"></p>
-                </article>
-                <article class="value spotlight reveal" data-delay="2">
-                    <span class="value__num">/03</span>
-                    <h3 data-i18n="values.v3t">Testovi i dokumentacija</h3>
-                    <p data-i18n="values.v3d"></p>
-                </article>
             </div>
         </div>
     </section>
@@ -398,6 +380,7 @@
                 </div>
 
                 <form class="contact-form spotlight reveal" novalidate>
+                    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
                     <div class="field">
                         <input type="text" id="name" name="name" placeholder=" " autocomplete="name" required>
                         <label for="name" data-i18n="form.name">Ime</label>
@@ -413,11 +396,11 @@
                         <label for="message" data-i18n="form.message">Poruka</label>
                         <span class="field__error" data-i18n="form.errMessage">Poruka je prazna.</span>
                     </div>
-                    <button type="submit" class="btn btn--accent btn--block magnetic" id="send-btn">
+                    <button type="submit" class="btn btn--accent btn--block" id="send-btn">
                         <span data-i18n="form.send">Pošalji poruku</span>
                         <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
                     </button>
-                    <p class="form-note" data-i18n="form.note">Poruka se otvara u vašem email klijentu, spremna za slanje.</p>
+                    <p class="form-note" data-i18n="form.note">Poruka stiže direktno na moj email. Odgovaram obično istog dana.</p>
                 </form>
             </div>
         </div>
