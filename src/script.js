@@ -29,67 +29,7 @@ function renderStack() {
         </article>`).join('');
 }
 
-function coverMarkup(type, p) {
-    if (type === 'pos') {
-        const tables = [
-            ['Sto 1', '2.450', 'on'], ['Sto 2', '—', ''], ['Sto 3', '8.120', 'on'], ['Sto 4', '—', ''],
-            ['Sto 5', '1.300', 'warn'], ['Šank', '640', 'on'], ['Sto 7', '—', ''], ['Bašta', '5.900', 'on']
-        ];
-        return `
-        <div class="cover"><div class="cover__grid"></div>
-            <div class="cover__ui">
-                <div class="cover__side">
-                    <div class="cover__brand"><b>S</b>Servio</div>
-                    <span class="cover__nav"></span><span class="cover__nav"></span><span class="cover__nav"></span><span class="cover__nav"></span><span class="cover__nav"></span>
-                </div>
-                <div class="cover__main">
-                    <div class="cover__kpis">
-                        <div class="cover__kpi"><small>Promet</small><strong>184.320</strong></div>
-                        <div class="cover__kpi"><small>Računi</small><strong>142</strong></div>
-                        <div class="cover__kpi"><small>KDS</small><strong>6 · live</strong></div>
-                    </div>
-                    <div class="cover__panel">
-                        ${tables.map(([n, v, s]) => `<div class="cover__tile ${s ? 'is-' + s : ''}"><b>${n}</b><span>${v}</span></div>`).join('')}
-                    </div>
-                </div>
-            </div>
-        </div>`;
-    }
-    if (type === 'phone') {
-        return `
-        <div class="cover cover--phone"><div class="cover__grid"></div>
-            <div class="cover__phones">
-                <div class="phone"><div class="phone__screen">
-                    <b>Metis Fit</b><span>Ulaz u klub</span>
-                    <div class="phone__qr"></div>
-                    <span class="phone__bar is-c"></span><span class="phone__bar"></span>
-                </div></div>
-                <div class="phone"><div class="phone__screen">
-                    <b>Napredak</b><span>Ova nedelja</span>
-                    <div class="phone__ring"></div>
-                    <span class="phone__bar"></span><span class="phone__bar is-c"></span><span class="phone__bar"></span>
-                </div></div>
-            </div>
-        </div>`;
-    }
-    if (type === 'travel') {
-        return `
-        <div class="cover cover--phone"><div class="cover__grid"></div>
-            <div class="cover__phones">
-                <div class="phone"><div class="phone__screen">
-                    <b>Dan 2</b><span>Montmartre</span>
-                    <span class="phone__bar is-c"></span><span class="phone__bar"></span><span class="phone__bar"></span>
-                    <span>Plan B · kiša</span><span class="phone__bar"></span>
-                </div></div>
-                <div class="phone"><div class="phone__screen">
-                    <b>Izrazi</b><span>Restoran</span>
-                    <span class="phone__bar is-c"></span><span class="phone__bar"></span><span class="phone__bar is-c"></span><span class="phone__bar"></span>
-                    <span>offline ✓</span>
-                </div></div>
-            </div>
-        </div>`;
-    }
-    // terminal
+function terminalCover() {
     return `
     <div class="cover"><div class="cover__grid"></div>
         <div class="cover__terminal">
@@ -109,18 +49,51 @@ function coverMarkup(type, p) {
     </div>`;
 }
 
+function windowFrame(label, inner, extraClass = '') {
+    return `<div class="window ${extraClass}"><div class="window__bar"><i></i><i></i><i></i><span>${label}</span></div>${inner}</div>`;
+}
+
+function mediaMarkup(p) {
+    const m = p.media;
+    const alt = `${p.title} — ${pick(p.type)}`;
+
+    if (m.phones) {
+        return `
+        <div class="phones-stage">
+            ${m.phones.map((src, i) => `
+                <div class="device device--${i + 1}">
+                    <div class="device__screen"><img src="${src}" alt="${alt}" loading="lazy" width="390" height="844"></div>
+                </div>`).join('')}
+        </div>`;
+    }
+
+    if (m.cover === 'terminal') return windowFrame(m.label, terminalCover());
+
+    const main = windowFrame(m.label, `<img src="${m.img}" alt="${alt}" loading="lazy" width="1200" height="750">`);
+    if (!m.extra) return main;
+
+    return `
+    <div class="stack-stage">
+        ${main}
+        ${m.extra.map((src, i) => windowFrame('', `<img src="${src}" alt="${alt}" loading="lazy" width="1000" height="560">`, `window--float window--float-${i + 1}`)).join('')}
+    </div>`;
+}
+
 function renderFeatured() {
     $('#featured').innerHTML = FEATURED.map((p, i) => {
         const num = String(i + 1).padStart(2, '0');
-        const media = p.media.img
-            ? `<div class="window"><div class="window__bar"><i></i><i></i><i></i><span>${p.media.label}</span></div><img src="${p.media.img}" alt="${p.title} — ${pick(p.type)}" loading="lazy" width="1440" height="900"></div>`
-            : `<div class="window"><div class="window__bar"><i></i><i></i><i></i><span>${p.media.label}</span></div>${coverMarkup(p.media.cover, p)}</div>`;
         const badge = p.badge ? pick(p.badge) : p.status === 'dev' ? t('projects.soon') : t('projects.private');
+        const primary = p.live || p.repo;
+        const logo = p.logo
+            ? `<img class="feature__logo ${p.logoWide ? 'feature__logo--wide' : ''}" src="${p.logo}" alt="" loading="lazy">`
+            : '';
+        const host = p.live ? p.live.replace(/^https?:\/\//, '').replace(/\/$/, '') : '';
+
         return `
         <article class="feature" style="--c:${p.color}">
             <div class="feature__mediawrap reveal">
-                <a href="${p.repo}" target="_blank" rel="noopener" class="feature__media tilt" data-tilt="4" aria-label="${p.title} — GitHub">
-                    ${media}
+                <a href="${primary}" target="_blank" rel="noopener" class="feature__media" aria-label="${p.title}${host ? ' — ' + host : ' — GitHub'}">
+                    ${mediaMarkup(p)}
                 </a>
             </div>
             <div class="feature__body">
@@ -128,18 +101,44 @@ function renderFeatured() {
                     <span class="feature__num">${num}</span>
                     <span>${p.year}</span>
                     <span class="feature__type">${pick(p.type)}</span>
-                    <span class="feature__badge">${badge}</span>
+                    <span class="feature__badge ${p.isLive ? 'is-live' : ''}">${p.isLive ? '<span class="live-dot"></span>' : ''}${badge}</span>
                 </div>
-                <h3 class="feature__title reveal" data-delay="1">${p.title}</h3>
+                <div class="feature__heading reveal" data-delay="1">
+                    ${logo}
+                    <h3 class="feature__title">${p.title}</h3>
+                </div>
                 <p class="feature__desc reveal" data-delay="1">${pick(p.desc)}</p>
                 <ul class="feature__list reveal" data-delay="2">${pick(p.points).map((x) => `<li>${x}</li>`).join('')}</ul>
                 <ul class="chips reveal" data-delay="2">${p.stack.map((s) => `<li class="chip">${s}</li>`).join('')}</ul>
                 <div class="feature__links reveal" data-delay="3">
-                    <a href="${p.repo}" target="_blank" rel="noopener" class="link-arrow"><i class="fa-brands fa-github"></i> ${t('projects.code')} <i class="fa-solid fa-arrow-up-right"></i></a>
-                    ${p.live ? `<a href="${p.live}" target="_blank" rel="noopener" class="link-arrow">${t('projects.live')} <i class="fa-solid fa-arrow-up-right"></i></a>` : ''}
+                    ${p.live ? `<a href="${p.live}" target="_blank" rel="noopener" class="btn btn--small btn--accent">${t('projects.visit')}${host.length <= 22 ? ' · ' + host : ''} <i class="fa-solid fa-arrow-up-right"></i></a>` : ''}
+                    ${p.repo ? `<a href="${p.repo}" target="_blank" rel="noopener" class="link-arrow"><i class="fa-brands fa-github"></i> ${t('projects.code')} <i class="fa-solid fa-arrow-up-right"></i></a>` : ''}
                 </div>
             </div>
         </article>`;
+    }).join('');
+}
+
+function renderExperience() {
+    const present = t('experience.present');
+    $('#jobs').innerHTML = EXPERIENCE.map((job, i) => {
+        const from = pick(job.from);
+        const to = job.to ? pick(job.to) : present;
+        const company = job.link
+            ? `<a href="${job.link}" target="_blank" rel="noopener" class="link-underline">${job.company} ↗</a>`
+            : job.company;
+        return `
+        <li class="job spotlight reveal" data-delay="${Math.min(i, 3)}">
+            <div class="job__when">
+                <span class="job__dates">${job.to ? "" : '<span class="live-dot"></span>'}${from} — ${to}</span>
+                <span class="job__place">${pick(job.place)}</span>
+            </div>
+            <div class="job__body">
+                <h3 class="job__role">${pick(job.role)}</h3>
+                <p class="job__company">${company}</p>
+                <ul class="job__points">${pick(job.points).map((x) => `<li>${x}</li>`).join('')}</ul>
+            </div>
+        </li>`;
     }).join('');
 }
 
@@ -195,6 +194,7 @@ function renderAll() {
     renderStack();
     renderFeatured();
     renderProjects();
+    renderExperience();
     renderJourney();
     applyTranslations();
     bindDynamic();
@@ -398,25 +398,6 @@ $$('.counter').forEach((c) => counterObserver.observe(c));
 
 /* ---------- Pointer effects ---------- */
 
-function bindTilt(el) {
-    if (!finePointer || reduceMotion || el.dataset.bound) return;
-    el.dataset.bound = '1';
-    const max = +el.dataset.tilt || 6;
-    el.addEventListener('pointermove', (e) => {
-        const r = el.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width;
-        const py = (e.clientY - r.top) / r.height;
-        el.style.setProperty('--ry', `${(px - .5) * max * 2}deg`);
-        el.style.setProperty('--rx', `${(.5 - py) * max * 2}deg`);
-        el.style.setProperty('--mx', `${px * 100}%`);
-        el.style.setProperty('--my', `${py * 100}%`);
-    });
-    el.addEventListener('pointerleave', () => {
-        el.style.setProperty('--rx', '0deg');
-        el.style.setProperty('--ry', '0deg');
-    });
-}
-
 function bindSpotlight(el) {
     if (!finePointer || el.dataset.spot) return;
     el.dataset.spot = '1';
@@ -567,7 +548,6 @@ updateTime();
 setInterval(updateTime, 30000);
 
 function bindDynamic() {
-    $$('.tilt').forEach(bindTilt);
     $$('.spotlight').forEach(bindSpotlight);
     $$('.magnetic').forEach(bindMagnetic);
     observeReveals();

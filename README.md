@@ -9,7 +9,8 @@ Lični portfolio sajt: ko sam, šta znam i na čemu radim.
 - **Hero** sa kratkim predstavljanjem, statistikom i preuzimanjem CV-a
 - **O meni**: pozadina, način rada i osnovne informacije
 - **Stack**: tehnologije grupisane po oblastima (frontend, mobilno, backend, baze, AI, alati)
-- **Projekti**: istaknuti proizvodi (Servio, Metis Fit, Titlo, Car OS, AI Prospect Finder, Octopos, Pariz Offline) i projekti sa učenja sa filterom
+- **Projekti**: istaknuti proizvodi (Metis Chatbots, Servio, Metis Fit, Titlo, Car OS, Octopos, Pariz Offline, AI Prospect Finder) koji vode direktno na domen kada su uživo, i projekti sa učenja sa filterom
+- **Iskustvo**: radno iskustvo (Metis Chatbots, Octopos, Asseco SEE, Popaye, Princess Cruises)
 - **Put**: timeline od prve HTML stranice do TypeScript proizvoda, plus obrazovanje
 - **Kontakt**: forma koja otvara email klijent sa popunjenom porukom, kopiranje email adrese
 
@@ -20,7 +21,7 @@ Lični portfolio sajt: ko sam, šta znam i na čemu radim.
 - Tamna i svetla tema sa kružnom tranzicijom (View Transitions API), pamti se izbor
 - Srpski / engleski; svi tekstovi su u `src/data.js`, pamti se izbor
 - Scroll reveal i brojači preko `IntersectionObserver`-a
-- Tilt i spotlight efekti na karticama, magnetna dugmad, custom kursor (samo miš)
+- Spotlight efekat na karticama, magnetna dugmad, custom kursor (samo miš)
 - Indikator aktivne sekcije, traka napretka i dugme „na vrh” sa prstenom
 - Poštuje `prefers-reduced-motion`; responzivno od 320px naviše
 
@@ -30,7 +31,7 @@ Lični portfolio sajt: ko sam, šta znam i na čemu radim.
 index.html
 src/
   style.css      stilovi i teme (CSS varijable)
-  data.js        prevodi, stack, projekti, timeline
+  data.js        prevodi, stack, projekti, iskustvo, timeline
   script.js      renderovanje i interakcije
   assets/
     pictures/    fotografija, logo, CV

@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nikola Dacković — Frontend / Full-stack Developer</title>
-    <meta name="description" content="Nikola Dacković — frontend developer iz Beograda. React, TypeScript i Node.js. Gradim kompletne proizvode: POS sisteme, mobilne aplikacije, alate za titlove i infotainment interfejse.">
-    <meta name="keywords" content="Nikola Dacković, frontend developer, full-stack, React, TypeScript, Node.js, Beograd, portfolio">
+    <title>Nikola Dacković — Full-stack &amp; AI Developer</title>
+    <meta name="description" content="Nikola Dacković — full-stack i AI developer iz Beograda. React, TypeScript, Node.js i LLM integracije. Autor Metis Chatbots (metis.rs), Metis Fit, Servio POS sistema i drugih proizvoda.">
+    <meta name="keywords" content="Nikola Dacković, full-stack developer, AI developer, frontend developer, React, TypeScript, Node.js, Beograd, portfolio">
     <meta name="author" content="Nikola Dacković">
     <meta name="theme-color" content="#0d0d0c">
 
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Nikola Dacković — Frontend / Full-stack Developer">
-    <meta property="og:description" content="React, TypeScript i Node.js. Kompletni proizvodi, od interfejsa do baze.">
+    <meta property="og:title" content="Nikola Dacković — Full-stack &amp; AI Developer">
+    <meta property="og:description" content="React, TypeScript, Node.js i AI. Kompletni proizvodi, od interfejsa do baze.">
     <meta property="og:url" content="https://nikoladackovic.github.io/Portfolio/">
     <meta property="og:image" content="https://nikoladackovic.github.io/Portfolio/src/assets/pictures/slika.jpg">
     <meta name="twitter:card" content="summary_large_image">
@@ -67,6 +67,7 @@
             <a href="#about" class="nav__link" data-i18n="nav.about">O meni</a>
             <a href="#stack" class="nav__link" data-i18n="nav.stack">Stack</a>
             <a href="#projects" class="nav__link" data-i18n="nav.projects">Projekti</a>
+            <a href="#experience" class="nav__link" data-i18n="nav.experience">Iskustvo</a>
             <a href="#journey" class="nav__link" data-i18n="nav.journey">Put</a>
             <a href="#contact" class="nav__link" data-i18n="nav.contact">Kontakt</a>
         </nav>
@@ -87,7 +88,7 @@
                     </g>
                 </svg>
             </button>
-            <a href="#contact" class="btn btn--small btn--accent header__cta magnetic" data-i18n="nav.cta">Zaposli me</a>
+            <a href="#contact" class="btn btn--small btn--accent header__cta magnetic" data-i18n="nav.cta">Kontaktiraj me</a>
             <button id="hamburger-toggle" class="hamburger" aria-label="Otvori meni" aria-expanded="false" aria-controls="mobile-menu">
                 <span></span><span></span>
             </button>
@@ -101,8 +102,9 @@
         <a href="#about" class="mobile-menu__link"><span>01</span><b data-i18n="nav.about">O meni</b></a>
         <a href="#stack" class="mobile-menu__link"><span>02</span><b data-i18n="nav.stack">Stack</b></a>
         <a href="#projects" class="mobile-menu__link"><span>03</span><b data-i18n="nav.projects">Projekti</b></a>
-        <a href="#journey" class="mobile-menu__link"><span>04</span><b data-i18n="nav.journey">Put</b></a>
-        <a href="#contact" class="mobile-menu__link"><span>05</span><b data-i18n="nav.contact">Kontakt</b></a>
+        <a href="#experience" class="mobile-menu__link"><span>04</span><b data-i18n="nav.experience">Iskustvo</b></a>
+        <a href="#journey" class="mobile-menu__link"><span>05</span><b data-i18n="nav.journey">Put</b></a>
+        <a href="#contact" class="mobile-menu__link"><span>06</span><b data-i18n="nav.contact">Kontakt</b></a>
     </nav>
     <div class="mobile-menu__foot">
         <a href="mailto:dackovicnikola1@gmail.com">dackovicnikola1@gmail.com</a>
@@ -126,15 +128,15 @@
             <div class="hero__content">
                 <p class="hero__status">
                     <span class="pulse" aria-hidden="true"></span>
-                    <span data-i18n="hero.status">Dostupan za posao — Beograd / remote</span>
+                    <span data-i18n="hero.status">Otvoren za nove prilike — Beograd / remote</span>
                 </p>
 
                 <h1 class="hero__title" id="hero-title" data-i18n-html="hero.title">
-                    Frontend developer koji gradi <em>kompletne proizvode.</em>
+                    Full-stack developer koji gradi <em>kompletne proizvode.</em>
                 </h1>
 
                 <p class="hero__lead" data-i18n-html="hero.lead">
-                    Ja sam <strong>Nikola Dacković</strong>. Pravim brze, pristupačne interfejse u Reactu i TypeScriptu, a kada projekat traži, i API, bazu i sve između.
+                    Ja sam <strong>Nikola Dacković</strong>. Pravim web i mobilne aplikacije u Reactu, TypeScriptu i Node.js-u, sa posebnim fokusom na AI integracije.
                 </p>
 
                 <div class="hero__actions">
@@ -156,15 +158,14 @@
             </div>
 
             <div class="hero__visual">
-                <div class="portrait tilt" data-tilt="8">
+                <div class="portrait">
                     <img src="./src/assets/pictures/slika.jpg" alt="Nikola Dacković" class="portrait__img" width="420" height="520" fetchpriority="high">
-                    <div class="portrait__shine" aria-hidden="true"></div>
                     <div class="portrait__tag portrait__tag--1"><i class="fa-brands fa-react"></i> React</div>
                     <div class="portrait__tag portrait__tag--2"><span class="ts-badge">TS</span> TypeScript</div>
-                    <div class="portrait__tag portrait__tag--3"><i class="fa-brands fa-node-js"></i> Node.js</div>
+                    <div class="portrait__tag portrait__tag--3"><i class="fa-solid fa-wand-magic-sparkles"></i> AI / LLM</div>
                     <div class="portrait__card">
                         <span class="portrait__card-label" data-i18n="hero.now">Trenutno radim na</span>
-                        <span class="portrait__card-value">Metis Fit · Servio</span>
+                        <span class="portrait__card-value">Metis Chatbots · Metis Fit · Servio</span>
                     </div>
                 </div>
             </div>
@@ -173,20 +174,20 @@
         <div class="container">
             <dl class="stats">
                 <div class="stat reveal">
-                    <dt data-i18n="stats.repos">javnih repozitorijuma</dt>
-                    <dd><span class="counter" data-target="28">0</span></dd>
+                    <dt data-i18n="stats.years">godina u IT-u</dt>
+                    <dd><span class="counter" data-target="4">0</span>+</dd>
                 </div>
                 <div class="stat reveal" data-delay="1">
-                    <dt data-i18n="stats.products">proizvoda u TypeScriptu</dt>
-                    <dd><span class="counter" data-target="5">0</span></dd>
+                    <dt data-i18n="stats.live">proizvoda uživo</dt>
+                    <dd><span class="counter" data-target="4">0</span></dd>
                 </div>
                 <div class="stat reveal" data-delay="2">
                     <dt data-i18n="stats.tests">automatskih testova</dt>
                     <dd><span class="counter" data-target="440">0</span>+</dd>
                 </div>
                 <div class="stat reveal" data-delay="3">
-                    <dt data-i18n="stats.hours">sati kurseva</dt>
-                    <dd><span class="counter" data-target="300">0</span>+</dd>
+                    <dt data-i18n="stats.repos">javnih repozitorijuma</dt>
+                    <dd><span class="counter" data-target="28">0</span></dd>
                 </div>
             </dl>
         </div>
@@ -228,8 +229,12 @@
                         <div><span class="fact__label" data-i18n="facts.location">Lokacija</span><span class="fact__value" data-i18n="facts.locationV">Beograd, Srbija</span></div>
                     </div>
                     <div class="fact reveal" data-delay="1">
+                        <i class="fa-solid fa-headset" aria-hidden="true"></i>
+                        <div><span class="fact__label" data-i18n="facts.now">Trenutno</span><span class="fact__value" data-i18n="facts.nowV">L2 Support Engineer, Octopos</span></div>
+                    </div>
+                    <div class="fact reveal" data-delay="1">
                         <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
-                        <div><span class="fact__label" data-i18n="facts.role">Tražim</span><span class="fact__value" data-i18n="facts.roleV">Frontend / Full-stack poziciju</span></div>
+                        <div><span class="fact__label" data-i18n="facts.role">Tražim</span><span class="fact__value" data-i18n="facts.roleV">Full-stack / AI developer poziciju</span></div>
                     </div>
                     <div class="fact reveal" data-delay="2">
                         <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
@@ -254,7 +259,7 @@
                 </article>
                 <article class="value spotlight reveal" data-delay="1">
                     <span class="value__num">/02</span>
-                    <h3 data-i18n="values.v2t">Detalji u interfejsu</h3>
+                    <h3 data-i18n="values.v2t">Pogled iz podrške</h3>
                     <p data-i18n="values.v2d"></p>
                 </article>
                 <article class="value spotlight reveal" data-delay="2">
@@ -304,11 +309,23 @@
         </div>
     </section>
 
+    <!-- EXPERIENCE -->
+    <section class="section experience" id="experience">
+        <div class="container">
+            <header class="section__head reveal">
+                <span class="section__index">04</span>
+                <h2 class="section__title" data-i18n="experience.title">Iskustvo</h2>
+                <p class="section__sub" data-i18n="experience.sub">Gde sam radio i šta sam tamo naučio.</p>
+            </header>
+            <ol class="jobs" id="jobs"></ol>
+        </div>
+    </section>
+
     <!-- JOURNEY -->
     <section class="section journey" id="journey">
         <div class="container">
             <header class="section__head reveal">
-                <span class="section__index">04</span>
+                <span class="section__index">05</span>
                 <h2 class="section__title" data-i18n="journey.title">Put do sada</h2>
                 <p class="section__sub" data-i18n="journey.sub">Kako sam od prve HTML stranice stigao do proizvoda sa stotinama testova.</p>
             </header>
@@ -329,9 +346,19 @@
                     <p data-i18n="edu.course1D">HTML, CSS, JavaScript, React · 300+ sati</p>
                 </div>
                 <div class="edu__card spotlight reveal" data-delay="2">
+                    <i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i>
+                    <h3 data-i18n="edu.course2">ITMentorstvo</h3>
+                    <p data-i18n="edu.course2D">JavaScript, TypeScript, React, Node.js, API, Git</p>
+                </div>
+                <div class="edu__card spotlight reveal">
                     <i class="fa-solid fa-database" aria-hidden="true"></i>
-                    <h3 data-i18n="edu.course2">SQL osnove — Udemy</h3>
-                    <p data-i18n="edu.course2D">Upiti, JOIN-ovi, dizajn baze</p>
+                    <h3 data-i18n="edu.course3">SQL osnove — Udemy</h3>
+                    <p data-i18n="edu.course3D">Upiti, JOIN-ovi, dizajn baze</p>
+                </div>
+                <div class="edu__card spotlight reveal" data-delay="1">
+                    <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+                    <h3 data-i18n="edu.course4">AI inženjering</h3>
+                    <p data-i18n="edu.course4D">LLM-ovi, AI API-ji, prompt engineering · u toku</p>
                 </div>
             </div>
         </div>
@@ -343,7 +370,7 @@
             <div class="contact__layout">
                 <div class="contact__intro">
                     <header class="section__head section__head--left reveal">
-                        <span class="section__index">05</span>
+                        <span class="section__index">06</span>
                         <h2 class="section__title contact__title" data-i18n-html="contact.title">Hajde da napravimo nešto <em>zajedno.</em></h2>
                     </header>
                     <p class="contact__lead reveal" data-i18n="contact.lead"></p>
